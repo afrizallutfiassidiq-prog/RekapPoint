@@ -1,0 +1,4345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Rekap Poin Siswa - Multi Hari</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%);
+            color: white;
+            padding: 25px 30px;
+            border-bottom: 5px solid #ff9800;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        header h1 i {
+            color: #ff9800;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .app-controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 30px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eaeaea;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #1e88e5;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0d47a1;
+        }
+        
+        .btn-success {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #388e3c;
+        }
+        
+        .btn-warning {
+            background-color: #ff9800;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #f57c00;
+        }
+        
+        .btn-danger {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        .btn-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background-color: #138496;
+        }
+        
+        .filter-section {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-section select, .filter-section input {
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+        
+        .main-content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-right: 1px solid #eaeaea;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #eaeaea;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: #1e88e5;
+            border-bottom: 3px solid #1e88e5;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .data-table th {
+            background-color: #1e88e5;
+            color: white;
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-selesai {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-btn.edit {
+            background-color: #ffc107;
+            color: #333;
+        }
+        
+        .action-btn.delete {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .action-btn.view {
+            background-color: #2196f3;
+            color: white;
+        }
+        
+        .action-btn.update-status {
+            background-color: #6f42c1;
+            color: white;
+        }
+        
+        .report-header {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #1e88e5;
+        }
+        
+        .report-header h3 {
+            color: #1e88e5;
+            margin-bottom: 10px;
+        }
+        
+        .deadline-alert {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .deadline-alert i {
+            color: #f57c00;
+            font-size: 24px;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .stat-card i {
+            font-size: 30px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .stat-card.total i {
+            background-color: #e3f2fd;
+            color: #1e88e5;
+        }
+        
+        .stat-card.pending i {
+            background-color: #fff3cd;
+            color: #ff9800;
+        }
+        
+        .stat-card.completed i {
+            background-color: #d4edda;
+            color: #4caf50;
+        }
+        
+        .stat-card.classes i {
+            background-color: #f3e5f5;
+            color: #9c27b0;
+        }
+        
+        .stat-info h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-info p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .search-type {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        
+        .search-type label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .copy-report-container {
+            position: relative;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .app-controls {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                text-align: center;
+            }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #777;
+        }
+        
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+        
+        .export-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .wali-kelas-manager, .kelas-manager {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+        
+        .wali-kelas-list, .kelas-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .wali-kelas-item, .kelas-item {
+            background-color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .wali-kelas-item button, .kelas-item button {
+            background: none;
+            border: none;
+            color: #f44336;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 10px;
+            padding: 30px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: #1e88e5;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .chip {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: #e3f2fd;
+            color: #1e88e5;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .report-content {
+            font-family: 'Courier New', monospace;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            max-height: 500px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .hari-display {
+            background-color: #e3f2fd;
+            color: #1e88e5;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .hari-input {
+            background-color: #f8f9fa;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .tab-submenu {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .tab-submenu-btn {
+            padding: 8px 16px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #666;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab-submenu-btn.active {
+            color: #1e88e5;
+            border-bottom: 2px solid #1e88e5;
+        }
+        
+        .kelas-with-data {
+            background-color: #e8f5e9 !important;
+            border-color: #4caf50 !important;
+        }
+        
+        .kelas-item .student-count {
+            font-size: 12px;
+            background-color: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+        
+        .danger-zone {
+            background-color: #ffebee;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .danger-zone h4 {
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+        
+        .wali-kelas-automatic {
+            background-color: #e8f5e9 !important;
+            border-color: #4caf50 !important;
+        }
+        
+        .wali-kelas-assignment {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+        
+        .wali-kelas-assignment select {
+            flex: 1;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        
+        .wali-kelas-mapping-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .wali-kelas-mapping-table th {
+            background-color: #1e88e5;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .wali-kelas-mapping-table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .wali-kelas-mapping-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .auto-wali-kelas-input {
+            background-color: #f8f9fa;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .status-select {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .status-option {
+            padding: 8px 16px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .status-option:hover {
+            border-color: #1e88e5;
+        }
+        
+        .status-option.active {
+            border-color: #1e88e5;
+            background-color: #e3f2fd;
+            color: #1e88e5;
+        }
+        
+        .status-option.pending.active {
+            border-color: #ff9800;
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-option.selesai.active {
+            border-color: #4caf50;
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .quick-status-update {
+            display: inline-flex;
+            gap: 5px;
+        }
+        
+        .quick-status-btn {
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .quick-status-btn.pending {
+            border-color: #ff9800;
+            color: #856404;
+        }
+        
+        .quick-status-btn.selesai {
+            border-color: #4caf50;
+            color: #155724;
+        }
+        
+        .quick-status-btn:hover {
+            opacity: 0.8;
+        }
+        
+        /* Styling untuk multi hari pelanggaran */
+        .hari-pelanggaran-container {
+            margin-bottom: 20px;
+        }
+        
+        .hari-pelanggaran-item {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .hari-pelanggaran-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .hari-pelanggaran-title {
+            font-weight: 600;
+            color: #1e88e5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hapus-hari-btn {
+            background: none;
+            border: none;
+            color: #f44336;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px;
+        }
+        
+        .pelanggaran-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .pelanggaran-item select {
+            flex: 1;
+        }
+        
+        .hapus-pelanggaran-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .tambah-pelanggaran-btn {
+            margin-top: 10px;
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .tambah-hari-btn {
+            margin-top: 20px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #1e88e5;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .info-box p {
+            margin-bottom: 5px;
+        }
+        
+        .info-box i {
+            color: #1e88e5;
+            margin-right: 10px;
+        }
+        
+        .auto-save-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #4caf50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            display: none;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .date-range-selector {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .date-range-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .date-option {
+            padding: 8px 15px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .date-option:hover {
+            border-color: #1e88e5;
+        }
+        
+        .date-option.active {
+            border-color: #1e88e5;
+            background-color: #e3f2fd;
+            color: #1e88e5;
+        }
+        
+        .batch-add-container {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            border: 1px dashed #1e88e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clipboard-list"></i> Sistem Rekap Poin Siswa - Multi Hari</h1>
+            <p>Otomatiskan proses pencatatan pelanggaran siswa dalam multiple hari</p>
+        </header>
+        
+        <div class="app-controls">
+            <div class="filter-section">
+                <div class="search-type">
+                    <label>
+                        <input type="radio" name="searchType" value="daily" checked> Harian
+                    </label>
+                    <label>
+                        <input type="radio" name="searchType" value="weekly"> Mingguan
+                    </label>
+                </div>
+                
+                <div id="dailySearch">
+                    <input type="date" id="filterTanggal">
+                </div>
+                
+                <div id="weeklySearch" style="display: none;">
+                    <input type="date" id="filterTanggalMulai" placeholder="Tanggal Mulai">
+                    <input type="date" id="filterTanggalSelesai" placeholder="Tanggal Selesai">
+                </div>
+                
+                <select id="filterKelas">
+                    <!-- Daftar kelas akan diisi oleh JavaScript -->
+                </select>
+                
+                <select id="filterStatus">
+                    <option value="">Semua Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Selesai">Selesai</option>
+                </select>
+                
+                <button class="btn btn-primary" id="btnFilter">
+                    <i class="fas fa-filter"></i> Filter
+                </button>
+                <button class="btn" id="btnResetFilter">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+            
+            <div>
+                <button class="btn btn-success" id="btnTambahData">
+                    <i class="fas fa-plus-circle"></i> Tambah Data
+                </button>
+                <button class="btn btn-info" id="btnKelolaWaliKelas">
+                    <i class="fas fa-users"></i> Kelola Wali Kelas
+                </button>
+                <button class="btn btn-warning" id="btnKelolaKelas">
+                    <i class="fas fa-school"></i> Kelola Kelas
+                </button>
+            </div>
+        </div>
+        
+        <div class="deadline-alert">
+            <i class="fas fa-clock"></i>
+            <div>
+                <strong>Deadline Pengisian:</strong> Setiap Senin pukul 15.00 WIB
+                <br><small>Wali kelas diharapkan mengisi tindak lanjut dan mengubah status menjadi "Selesai" sebelum deadline.</small>
+            </div>
+        </div>
+        
+        <div class="stats-cards">
+            <div class="stat-card total">
+                <i class="fas fa-list-alt"></i>
+                <div class="stat-info">
+                    <h3 id="totalPelanggaran">0</h3>
+                    <p>Total Pelanggaran</p>
+                </div>
+            </div>
+            
+            <div class="stat-card pending">
+                <i class="fas fa-clock"></i>
+                <div class="stat-info">
+                    <h3 id="totalPending">0</h3>
+                    <p>Menunggu Tindak Lanjut</p>
+                </div>
+            </div>
+            
+            <div class="stat-card completed">
+                <i class="fas fa-check-circle"></i>
+                <div class="stat-info">
+                    <h3 id="totalSelesai">0</h3>
+                    <p>Selesai Diproses</p>
+                </div>
+            </div>
+            
+            <div class="stat-card classes">
+                <i class="fas fa-school"></i>
+                <div class="stat-info">
+                    <h3 id="totalKelas">0</h3>
+                    <p>Kelas Terdata</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="data">Data Pelanggaran</div>
+            <div class="tab" data-tab="tambah">Tambah Data Multi Hari</div>
+            <div class="tab" data-tab="laporan">Laporan Mingguan</div>
+            <div class="tab" data-tab="statistik">Statistik</div>
+            <div class="tab" data-tab="pengaturan">Pengaturan</div>
+        </div>
+        
+        <div class="main-content">
+            <div class="content">
+                <!-- Tab Data Pelanggaran -->
+                <div class="tab-content active" id="tabData">
+                    <table class="data-table" id="tableData">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Hari</th>
+                                <th>Nama Siswa</th>
+                                <th>Kelas</th>
+                                <th>Pelanggaran</th>
+                                <th>Tindak Lanjut</th>
+                                <th>Status</th>
+                                <th>Wali Kelas</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data akan dimasukkan oleh JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <div id="emptyState" class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Belum ada data pelanggaran</h3>
+                        <p>Tambahkan data pelanggaran siswa dengan mengklik tombol "Tambah Data" di atas.</p>
+                    </div>
+                </div>
+                
+                <!-- Tab Tambah Data Multi Hari -->
+                <div class="tab-content" id="tabTambah">
+                    <div class="info-box">
+                        <p><i class="fas fa-info-circle"></i> <strong>Fitur Multi Hari:</strong> Tambahkan pelanggaran siswa dalam multiple hari sekaligus. Contoh: Kamis (Tidak Shalat Zhuhur), Jumat (Tidak Shalat Dhuha), Sabtu (Tidak Shalat Dhuha+Zhuhur) untuk 1 siswa yang sama.</p>
+                    </div>
+                    
+                    <form id="formTambahData">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="masaRekap"><i class="fas fa-calendar-week"></i> Masa Rekap</label>
+                                <input type="text" id="masaRekap" placeholder="Contoh: 17-22 November" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="namaSiswa"><i class="fas fa-user"></i> Nama Siswa</label>
+                                <select id="namaSiswa" required>
+                                    <!-- Daftar nama siswa akan diisi berdasarkan kelas -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="kelas"><i class="fas fa-school"></i> Kelas</label>
+                                <select id="kelas" required>
+                                    <!-- Daftar kelas akan diisi oleh JavaScript -->
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="waliKelas"><i class="fas fa-chalkboard-teacher"></i> Wali Kelas</label>
+                                <input type="text" id="waliKelas" class="auto-wali-kelas-input" readonly>
+                                <small style="color: #666; display: block; margin-top: 5px;">Wali kelas otomatis sesuai dengan kelas yang dipilih</small>
+                            </div>
+                        </div>
+                        
+                        <div class="info-box">
+                            <p><i class="fas fa-calendar-alt"></i> <strong>Pilih Rentang Tanggal:</strong> Pilih tanggal-tanggal dimana siswa melakukan pelanggaran.</p>
+                        </div>
+                        
+                        <div class="date-range-selector">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tanggalMulai"><i class="fas fa-calendar"></i> Tanggal Mulai</label>
+                                    <input type="date" id="tanggalMulai">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tanggalSelesai"><i class="fas fa-calendar"></i> Tanggal Selesai</label>
+                                    <input type="date" id="tanggalSelesai">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <button type="button" class="btn btn-primary" id="btnTampilkanHari">
+                                    <i class="fas fa-eye"></i> Tampilkan Hari
+                                </button>
+                                <button type="button" class="btn btn-success" id="btnTambahSemuaHari" style="margin-left: 10px;">
+                                    <i class="fas fa-plus"></i> Tambah Semua Hari
+                                </button>
+                            </div>
+                            
+                            <div id="dateOptions" class="date-range-options" style="display: none;">
+                                <!-- Opsi tanggal akan diisi oleh JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="hari-pelanggaran-container" id="hariPelanggaranContainer">
+                            <!-- Container untuk item hari-pelanggaran akan diisi oleh JavaScript -->
+                        </div>
+                        
+                        <button type="button" class="tambah-hari-btn" id="btnTambahHariManual">
+                            <i class="fas fa-plus"></i> Tambah Hari Manual
+                        </button>
+                        
+                        <div class="batch-add-container" id="batchAddContainer" style="display: none;">
+                            <h4><i class="fas fa-magic"></i> Tambah Cepat</h4>
+                            <p>Tambahkan pelanggaran yang sama untuk semua hari yang dipilih:</p>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <select id="batchPelanggaran">
+                                        <option value="">Pilih Jenis Pelanggaran</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-warning" id="btnBatchAdd">
+                                        <i class="fas fa-bolt"></i> Tambahkan ke Semua Hari
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tindakLanjut"><i class="fas fa-tasks"></i> Tindak Lanjut</label>
+                                <textarea id="tindakLanjut" placeholder="Diisi oleh wali kelas"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="catatan"><i class="fas fa-sticky-note"></i> Catatan</label>
+                                <textarea id="catatan" placeholder="Catatan tambahan"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="status"><i class="fas fa-check-circle"></i> Status</label>
+                            <div class="status-select">
+                                <div class="status-option pending active" data-value="Pending">Pending</div>
+                                <div class="status-option selesai" data-value="Selesai">Selesai</div>
+                            </div>
+                            <input type="hidden" id="status" value="Pending">
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success" style="width: 100%; padding: 15px;">
+                                <i class="fas fa-save"></i> Simpan Semua Data Pelanggaran
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Tab Laporan Mingguan -->
+                <div class="tab-content" id="tabLaporan">
+                    <div class="report-header">
+                        <h3><i class="fas fa-file-alt"></i> Laporan Poin Siswa Mingguan</h3>
+                        <p>Rekap otomatis sesuai dengan masa rekap yang ditentukan. Salin laporan untuk dibagikan.</p>
+                        
+                        <div class="export-options">
+                            <button class="btn btn-warning" id="btnGenerateReport">
+                                <i class="fas fa-sync-alt"></i> Generate Laporan
+                            </button>
+                            <button class="btn btn-primary" id="btnCopyReport">
+                                <i class="fas fa-copy"></i> Salin Laporan
+                            </button>
+                            <button class="btn btn-success" id="btnPrintLaporan">
+                                <i class="fas fa-print"></i> Cetak Laporan
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="copy-report-container">
+                        <button class="btn btn-primary copy-btn" id="btnCopyReport2">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                        <div id="reportContainer" class="report-content">
+                            <!-- Laporan akan ditampilkan di sini -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Statistik -->
+                <div class="tab-content" id="tabStatistik">
+                    <div class="report-header">
+                        <h3><i class="fas fa-chart-bar"></i> Statistik Pelanggaran</h3>
+                        <p>Analisis data pelanggaran per kelas dan jenis pelanggaran</p>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="statKelas">Filter Kelas</label>
+                            <select id="statKelas">
+                                <!-- Daftar kelas akan diisi oleh JavaScript -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="statBulan">Filter Bulan</label>
+                            <select id="statBulan">
+                                <option value="">Semua Bulan</option>
+                                <option value="1">Januari</option>
+                                <option value="2">Februari</option>
+                                <option value="3">Maret</option>
+                                <option value="4">April</option>
+                                <option value="5">Mei</option>
+                                <option value="6">Juni</option>
+                                <option value="7">Juli</option>
+                                <option value="8">Agustus</option>
+                                <option value="9">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">Desember</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-cards" style="margin-top: 20px;">
+                        <div class="stat-card" style="grid-column: span 2;">
+                            <i class="fas fa-chart-pie"></i>
+                            <div class="stat-info">
+                                <h3 id="statJenisPelanggaran">0</h3>
+                                <p>Jenis Pelanggaran Terbanyak</p>
+                                <div id="jenisPelanggaranDetail" style="font-size: 14px; margin-top: 5px;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card" style="grid-column: span 2;">
+                            <i class="fas fa-school"></i>
+                            <div class="stat-info">
+                                <h3 id="statKelasTerbanyak">0</h3>
+                                <p>Kelas dengan Pelanggaran Terbanyak</p>
+                                <div id="kelasTerbanyakDetail" style="font-size: 14px; margin-top: 5px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h3>Data per Kelas</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Kelas</th>
+                                    <th>Total Pelanggaran</th>
+                                    <th>Pending</th>
+                                    <th>Selesai</th>
+                                    <th>Wali Kelas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="statTableBody">
+                                <!-- Data statistik akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Tab Pengaturan -->
+                <div class="tab-content" id="tabPengaturan">
+                    <div class="report-header">
+                        <h3><i class="fas fa-cogs"></i> Pengaturan Aplikasi</h3>
+                        <p>Kelola data referensi seperti kelas, wali kelas, dan mapping kelas-wali kelas</p>
+                    </div>
+                    
+                    <div class="tab-submenu">
+                        <button class="tab-submenu-btn active" data-subtab="kelas">Kelola Kelas</button>
+                        <button class="tab-submenu-btn" data-subtab="walikelas">Kelola Wali Kelas</button>
+                        <button class="tab-submenu-btn" data-subtab="mapping">Mapping Kelas-Wali Kelas</button>
+                        <button class="tab-submenu-btn" data-subtab="pelanggaran">Kelola Jenis Pelanggaran</button>
+                    </div>
+                    
+                    <!-- Subtab Kelola Kelas -->
+                    <div class="subtab-content active" id="subtabKelas">
+                        <div class="kelas-manager">
+                            <h4><i class="fas fa-school"></i> Manajemen Kelas</h4>
+                            <p>Tambahkan, edit, atau hapus kelas yang tersedia di sistem.</p>
+                            
+                            <div class="form-group">
+                                <label for="tambahKelas">Tambah Kelas Baru</label>
+                                <div class="form-row">
+                                    <input type="text" id="tambahKelas" placeholder="Contoh: 7A, 10B, 12C">
+                                    <button class="btn btn-success" id="btnTambahKelas">
+                                        <i class="fas fa-plus"></i> Tambah Kelas
+                                    </button>
+                                </div>
+                                <small style="color: #666;">Format: Angka+Huruf (contoh: 7A, 10B, 12C)</small>
+                            </div>
+                            
+                            <h5 style="margin-top: 20px;">Daftar Kelas</h5>
+                            <div class="kelas-list" id="kelasList">
+                                <!-- Daftar kelas akan diisi oleh JavaScript -->
+                            </div>
+                            
+                            <div class="danger-zone">
+                                <h4><i class="fas fa-exclamation-triangle"></i> Zona Bahaya</h4>
+                                <p>Hapus kelas akan menghapus SEMUA data pelanggaran di kelas tersebut. Tindakan ini tidak dapat dibatalkan.</p>
+                                <button class="btn btn-danger" id="btnHapusKelasBerisiData">
+                                    <i class="fas fa-trash"></i> Hapus Kelas yang Berisi Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Subtab Kelola Wali Kelas -->
+                    <div class="subtab-content" id="subtabWalikelas">
+                        <div class="wali-kelas-manager">
+                            <h4><i class="fas fa-users"></i> Manajemen Wali Kelas</h4>
+                            <p>Tambahkan, edit, atau hapus wali kelas yang tersedia di sistem.</p>
+                            
+                            <div class="form-group">
+                                <label for="tambahWaliKelas">Tambah Wali Kelas Baru</label>
+                                <div class="form-row">
+                                    <input type="text" id="tambahWaliKelas" placeholder="Nama Wali Kelas">
+                                    <button class="btn btn-success" id="btnTambahWaliKelas">
+                                        <i class="fas fa-plus"></i> Tambah
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <h5 style="margin-top: 20px;">Daftar Wali Kelas</h5>
+                            <div class="wali-kelas-list" id="waliKelasList">
+                                <!-- Daftar wali kelas akan diisi oleh JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Subtab Mapping Kelas-Wali Kelas -->
+                    <div class="subtab-content" id="subtabMapping">
+                        <div class="wali-kelas-manager">
+                            <h4><i class="fas fa-link"></i> Mapping Kelas - Wali Kelas</h4>
+                            <p>Atur wali kelas untuk setiap kelas. Mapping ini akan digunakan untuk mengisi otomatis wali kelas saat input data.</p>
+                            
+                            <div id="mappingContainer">
+                                <!-- Mapping akan diisi oleh JavaScript -->
+                            </div>
+                            
+                            <div style="margin-top: 20px; text-align: center;">
+                                <button class="btn btn-success" id="btnSimpanMapping">
+                                    <i class="fas fa-save"></i> Simpan Semua Mapping
+                                </button>
+                                <button class="btn btn-primary" id="btnResetMapping" style="margin-left: 10px;">
+                                    <i class="fas fa-redo"></i> Reset ke Default
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Subtab Kelola Jenis Pelanggaran -->
+                    <div class="subtab-content" id="subtabPelanggaran">
+                        <div class="kelas-manager">
+                            <h4><i class="fas fa-exclamation-circle"></i> Manajemen Jenis Pelanggaran</h4>
+                            <p>Tambahkan atau hapus jenis pelanggaran yang tersedia di sistem.</p>
+                            
+                            <div class="form-group">
+                                <label for="tambahJenisPelanggaran">Tambah Jenis Pelanggaran Baru</label>
+                                <div class="form-row">
+                                    <input type="text" id="tambahJenisPelanggaran" placeholder="Contoh: Terlambat Datang">
+                                    <button class="btn btn-success" id="btnTambahJenisPelanggaran">
+                                        <i class="fas fa-plus"></i> Tambah
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <h5 style="margin-top: 20px;">Jenis Pelanggaran Default</h5>
+                            <div class="kelas-list">
+                                <div class="kelas-item">
+                                    Tidak Shalat Dhuha
+                                </div>
+                                <div class="kelas-item">
+                                    Tidak Shalat Zhuhur
+                                </div>
+                                <div class="kelas-item">
+                                    Tidak Shalat Dhuha+Zhuhur
+                                </div>
+                            </div>
+                            
+                            <h5 style="margin-top: 20px;">Jenis Pelanggaran Tambahan</h5>
+                            <div class="kelas-list" id="jenisPelanggaranList">
+                                <!-- Daftar jenis pelanggaran tambahan akan diisi oleh JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer style="text-align: center; padding: 20px; color: #666; font-size: 14px; border-top: 1px solid #eee;">
+            <p>Sistem Rekap Poin Siswa - Multi Hari &copy; 2024 - TTD: WK. Kesiswaan</p>
+        </footer>
+    </div>
+    
+    <!-- Modal Konfirmasi Hapus Kelas -->
+    <div id="modalHapusKelas" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Konfirmasi Hapus Kelas</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div id="modalHapusKelasContent">
+                <!-- Konten modal akan diisi oleh JavaScript -->
+            </div>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn btn-danger" id="btnKonfirmasiHapusKelas">Ya, Hapus Kelas</button>
+                <button class="btn" id="btnBatalHapusKelas" style="margin-left: 10px;">Batal</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Detail Pelanggaran -->
+    <div id="modalDetail" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-eye"></i> Detail Pelanggaran</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div id="modalContent">
+                <!-- Konten modal akan diisi oleh JavaScript -->
+            </div>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn btn-primary" id="btnEditData"><i class="fas fa-edit"></i> Edit Data</button>
+                <button class="btn" id="btnTutupModalDetail" style="margin-left: 10px;">Tutup</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Update Status -->
+    <div id="modalUpdateStatus" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sync-alt"></i> Update Status Pelanggaran</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div id="modalUpdateStatusContent">
+                <!-- Konten modal akan diisi oleh JavaScript -->
+            </div>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn btn-success" id="btnSimpanStatus">Simpan Status</button>
+                <button class="btn" id="btnBatalUpdateStatus" style="margin-left: 10px;">Batal</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i> <span id="toastMessage">Berhasil disalin ke clipboard!</span>
+    </div>
+    
+    <!-- Auto Save Indicator -->
+    <div id="autoSaveIndicator" class="auto-save-indicator">
+        <i class="fas fa-save"></i> Data tersimpan
+    </div>
+
+    <script>
+        // Data contoh untuk aplikasi
+        let dataPelanggaran = [
+            {
+                id: 1,
+                tanggal: "2024-11-18",
+                hari: "Senin",
+                namaSiswa: "Fadlan",
+                kelas: "12B",
+                pelanggaran: "Tidak Shalat Dhuha+Zhuhur",
+                tindakLanjut: "",
+                status: "Pending",
+                catatan: "",
+                waliKelas: "ust. Syukron Nulhadi, S. Pd. I",
+                masaRekap: "17-22 November"
+            },
+            {
+                id: 2,
+                tanggal: "2024-11-19",
+                hari: "Selasa",
+                namaSiswa: "Ahmad",
+                kelas: "11A",
+                pelanggaran: "Tidak Shalat Zhuhur",
+                tindakLanjut: "Pemberian tugas tambahan",
+                status: "Selesai",
+                catatan: "Siswa sudah menyesal dan berjanji tidak terlambat lagi",
+                waliKelas: "ust. Saepul Malik, S. Pd. I",
+                masaRekap: "17-22 November"
+            },
+            {
+                id: 3,
+                tanggal: "2024-11-20",
+                hari: "Rabu",
+                namaSiswa: "Siti",
+                kelas: "10B",
+                pelanggaran: "Tidak Shalat Dhuha",
+                tindakLanjut: "Peringatan lisan dan pembinaan",
+                status: "Selesai",
+                catatan: "Orang tua sudah dihubungi",
+                waliKelas: "ust. Imam Royani, Lc",
+                masaRekap: "17-22 November"
+            }
+        ];
+
+        // Daftar kelas default
+        let daftarKelas = ["7A", "7B", "7C", "8A", "8B", "8C", "8D", "9A", "9B", "9C", "9D", "10A", "10B", "11A", "11B", "12A", "12B"];
+
+        // Daftar wali kelas lengkap sesuai permintaan
+        let daftarWaliKelas = [
+            "ust. Yudi Sunarya, S. Pd",
+            "usth. Siti Maria ulfa, S. Pd",
+            "usth. Lina Nurlina, S. Pd",
+            "ust. Muksin Al Ansory, S. Pd",
+            "usth. Citra Yulianita, S. Pd",
+            "ust. Dedi Sutendi, S. Pd",
+            "usth. Laila Syifa Aulia, S. Pd",
+            "ust. Supardi, S. Pd. I",
+            "usth. Siti Khoeriyah, S. T. P",
+            "ust. Eki Nasrullah, S. Pd",
+            "usth. Anawinda, S. Pd",
+            "usth. Susilawati, S. Pd",
+            "ust. Imam Royani, Lc",
+            "ust. Saepul Malik, S. Pd. I",
+            "usth. Yanti Nurhayati, A. Ma. Pd",
+            "ust. Asep Awaludin, S. Pd. I",
+            "ust. Syukron Nulhadi, S. Pd. I"
+        ];
+
+        // Mapping kelas - wali kelas lengkap sesuai permintaan
+        let mappingKelasWaliKelas = {
+            "7A": "ust. Yudi Sunarya, S. Pd",
+            "7B": "usth. Siti Maria ulfa, S. Pd",
+            "7C": "usth. Lina Nurlina, S. Pd",
+            "8A": "ust. Muksin Al Ansory, S. Pd",
+            "8B": "usth. Citra Yulianita, S. Pd",
+            "8C": "ust. Dedi Sutendi, S. Pd",
+            "8D": "usth. Laila Syifa Aulia, S. Pd",
+            "9A": "ust. Supardi, S. Pd. I",
+            "9B": "usth. Siti Khoeriyah, S. T. P",
+            "9C": "ust. Eki Nasrullah, S. Pd",
+            "9D": "usth. Anawinda, S. Pd",
+            "10A": "usth. Susilawati, S. Pd",
+            "10B": "ust. Imam Royani, Lc",
+            "11A": "ust. Saepul Malik, S. Pd. I",
+            "11B": "usth. Yanti Nurhayati, A. Ma. Pd",
+            "12A": "ust. Asep Awaludin, S. Pd. I",
+            "12B": "ust. Syukron Nulhadi, S. Pd. I"
+        };
+
+        // Daftar jenis pelanggaran tambahan
+        let daftarJenisPelanggaranTambahan = [
+            "Terlambat Datang",
+            "Tidak Memakai Seragam Lengkap",
+            "Membuang Sampah Sembarangan"
+        ];
+
+        // Data siswa berdasarkan kelas
+        let dataSiswa = {
+            "7A": [
+                "AA RIZAL",
+                "ABDUL AZIZ SYIHABUDIN",
+                "ADYA SEZJA GHAUSAN ABDULLOH RAMADHAN",
+                "AHMAD HAIDAR ZULYADEN",
+                "ARSAN DIANI SAPUTRA",
+                "BRINGAS SANJAYA",
+                "ELVIN ABDUL HALIM",
+                "GHIYAS ABDULLOH",
+                "HAIKAL KAMIL",
+                "HERWANDO AL KATIRI",
+                "IBRAHIM ASHAR",
+                "KEVAN ABIYAZ KURNIAWAN",
+                "M. AKBAR RAMADHAN",
+                "M. MUJI SYUKRILAH",
+                "MOHAMAD HAIQAL RAHMAN",
+                "MUHAMAD ZIKRI HANIFAN",
+                "MUHAMMAD AL HAFIZ ILMUANDA",
+                "MUHAMMAD ANDIKA PRATAMA",
+                "MUHAMMAD AZFAR ABDUL KARIM",
+                "MUHAMMAD FAUZAN",
+                "MUHAMMAD GILANG MAULANA",
+                "MUHAMAD HAPIPUDIN",
+                "MUHAMMAD RIFAL AWALUDIN",
+                "MUHAMMAD ZHILAN AL FARISI",
+                "MUHAMMAD ZIDAN ASSYAUQI",
+                "NABIL AL-GHOMIDI",
+                "RANGGA ADITYA",
+                "RASYID MAULANA",
+                "RIFALDO SYAHBAN ANDANI",
+                "RIZKY YUDHISTIRA",
+                "SOFYAN AL FARIZ",
+                "ZIA NAUFAL ANSOR",
+                "MUHAMMAD RAIHAN RASYID",
+                "FABIAN ALFAREZEL",
+                "WILDAN FEBRIANSYAH"
+            ],
+            "7B": [
+                "ALEESYA QISTY AQUILLA",
+                "ALISYA PUTRI ANANDA",
+                "ALYA SOFYANA BALQIS",
+                "ASHIFA FITRIA",
+                "AZAHRA SALSA BYLA",
+                "AZKA ATHAYA MAULIDYA",
+                "AZZAFIRA NURRIZKI PUTRI ALWANI",
+                "BILQIS FAIHARIFDA",
+                "CLARA IRZA HISANAH YUSUP",
+                "DELISA",
+                "DELLA LEGIANI",
+                "HANA FADILLAH",
+                "IZZ ZAYANI GHINA MUKTAZZAH",
+                "JULIANA RAHMA",
+                "KHANZA AZ-ZAHRA RAMADHAN",
+                "MARISA APRILIANI",
+                "MARYAM NAFILLA KHOIRINNISA",
+                "NABILA RAMADHANI",
+                "NADA SITI FAJRIA",
+                "NAURA AUNI RAMADHANI",
+                "NAZILLA AZZAHRA SAHADINATA",
+                "NOVITA FITRIANI",
+                "NURSALWA RAMADHANI",
+                "PARAMITHA AULIA MAHARANI",
+                "PUTRI FARHATUL KARMILAH",
+                "RAIHANUN NAJMI HUWAIDA",
+                "SHAZIA HALWA ZAHIDA",
+                "SITI ANINDA SYABIANI",
+                "SITI MAULA YASMIN",
+                "SITI NADHIFA ABDILLAH HERMANSYAH",
+                "SITI NAFISA",
+                "SITI NURTHIFAL SHIFWAH",
+                "SITI ROMADONA PUTRI",
+                "SYAHADAH EL ADAWIYAH",
+                "ZIYAAN AZKIYAA ANDITA"
+            ],
+            "7C": [
+                "APRIL YANI",
+                "AVIKA OKTAVIA AGUSTINA",
+                "BULAN SUCI ANDRYANTI",
+                "CANTIKA VIRLIANA SUYONO",
+                "DANIS ADI MARDIYANSYAH",
+                "DIAZ MAHARDIKA AL-FATIH",
+                "FAHMI MAULANA YUSUF",
+                "FATIMATUZAHRA  SEPTIANI AL INSANI",
+                "FITRIA NAINDYA DARMAWAN",
+                "HANNA SABILA PUTRI",
+                "KENNARD SABQIE ALTHAF PUTRAYAN",
+                "MUHAMAD ABDILLAH ABDIE NEGARA ISLAMY",
+                "MUHAMAD APRIANSAH",
+                "MUHAMAD DIMAS PRASETYO",
+                "MUHAMAD FADZAR AWALUDIN",
+                "MUHAMAD JALALUDIN",
+                "MUHAMAD RAFA SYAPUTRA",
+                "MUHAMAD RIZIQ ABIDZAR",
+                "MUHAMAD TEGUH IBRAHIM",
+                "MUHAMMAD AGHNA AL-FAZARY",
+                "MUHAMMAD MALKI AL GIFARI",
+                "MUHAMMAD RAFFA AL MALIK",
+                "MUHAMMAD ZAHRAN ZAHIR",
+                "NADIA MAULIDA",
+                "NURAINI ISKANDAR",
+                "NURHALIMATU BILQIS",
+                "PUJI LESTARI",
+                "PUTRI ASYIFA SEPTIANI",
+                "RAFKA WILDAN KAMIL",
+                "REGINA PUTRI",
+                "SITI AULIA RAMADANI",
+                "SITI INTANIA ISLAMI",
+                "SYLFYANI TRI NURAENI MALIK",
+                "THAZKYA MAULARACHMAN GHASSANIE"
+            ],
+            "8A": [
+                "AHMAD FADIL WIJAYA",
+                "BERLIANO AL KHALIFI ISKANDAR",
+                "BIMA SAPUTRA RUKMANA",
+                "BISMA DHAFA FEBRIAN",
+                "FAISAL FRAYOGA",
+                "M. ADITYA RIJAYA",
+                "M. ALFIO ARRIBHI WIGUNA",
+                "M. NAJIB NAILUL WISAM",
+                "MUCHAMAD FAUZAN AR RASYID",
+                "MUHAMAD FAHMI",
+                "MUHAMAD FAUZAN ADHIMA",
+                "MUHAMAD REYFANSYAH",
+                "MUHAMMAD FIKRI RIZKI",
+                "MUHAMMAD SYABIL DZIKRIANSYAH",
+                "MUHAMMAD SYAUQI NABIL",
+                "MUHAMMAD TAYUB",
+                "NIZAR AHZA HIDAYAT",
+                "REZA SAEPUL RAHMAN",
+                "REZA SANDI AWALIANSYAH",
+                "SAEPUL ANWAR",
+                "SYAFA DHIYA ULHAQ",
+                "HAFIDZ HADI ALGIFARI"
+            ],
+            "8B": [
+                "A ZAHRA",
+                "ALIVIA AZZAHRA",
+                "ALYA NURSIYAM",
+                "ASHA RAHMA DERMAWAN",
+                "DEVI NAKILA PUTRI",
+                "DHARA ELVINA SELIMA",
+                "ELIS HOLISOH",
+                "KIARA FAUZIA",
+                "KINTAN SALSABILA PRATIWI",
+                "NUR CHALISYA MAERULLI ASSANY",
+                "REVANA OKTAVIA",
+                "RIF ATUL MINA AZZAHRO",
+                "RIVANA NURLITA ANDRAENI",
+                "SAKURA ROSTHUFAILA GAYATRI",
+                "SENIA PUTRI",
+                "SITI ALAWIYAH SAHWA",
+                "SITI MAIDA ZAIN",
+                "SITI NAKHLA WAHYU NINGSIH",
+                "SITI NAZZILA",
+                "SITI NURLINA",
+                "SITI RAYATULL ASIAH",
+                "ZAHIRA NUR AULIA RAMDANIATI",
+                "ZAHRA TUNNISA AINI"
+            ],
+            "8C": [
+                "ADE LESMANA",
+                "AGIS SUNDAWAN",
+                "AHMAD JINDAN NOVAL",
+                "AL HABZYI",
+                "ALFAN KEISHA RAMADHAN",
+                "ALI AKBAR HIDAYATULLOH",
+                "ANGGARA PANCA UTAMA",
+                "FAISAL ANUGRAH",
+                "KHOIRIL AZAM",
+                "M RAINDRA PRATAMA",
+                "M. RIADI SAPUTRA",
+                "M. RIDWAN",
+                "M. RIJIQ MAULANA",
+                "MUHAMAD DAFA",
+                "MUHAMAD FADIL",
+                "MUHAMAD FARHAN NUR RIZKI",
+                "MUHAMAD ILHAM VEGA PRATAMA",
+                "MUHAMAD JUNIOR AZZAKY",
+                "MUHAMAD NIZAM SOLEH",
+                "MUHAMAD RIVALDI SAPUTRA",
+                "MUHAMAD RIZKY",
+                "MUHAMAD ZAKI AMARULLAH",
+                "MUHAMAD ZAKI NURUDZULAM",
+                "MUHAMMAD ABDUL ZAKI",
+                "MUHAMMAD ARYA SUHERMAN",
+                "MUHAMMAD YUSLAN SETIAWAN",
+                "NOUVAL ZAIDAN",
+                "RAMDONY PRIBADI",
+                "RIPAL PRATAMA",
+                "FARHAN MAULANA",
+                "MOH PASYA RAMADHAN PUTRA",
+                "MUHAMMAD FIKRI ASSIDQI",
+                "NAIZAR TSANY AL ZAHWAN"
+            ],
+            "8D": [
+                "AHNA HANANIA NAFEESA ARIYADI",
+                "AIRA APRILIA",
+                "ANASTASYA DWI MALIKA",
+                "ANDINI RAMADANI",
+                "AVINA AWALIAH",
+                "DIAN MAHIROH ZAIN",
+                "FAUZIAH",
+                "FIITA DWI TANTRI",
+                "IFFAH ROSYADAH KARIMAH",
+                "KALILA ANANDITA",
+                "MAWAR ZAHRANI AGUSTINA",
+                "MUFIDA KANZA MAULIDA",
+                "MUTIARA SYARIFATUN NAJAH",
+                "PUTRI SYAFA CAMILIA",
+                "RAYA SAFITRI",
+                "RIFKAH RAMADANI",
+                "SALWA NAYDIRA",
+                "SAYYIDAH MARYAM",
+                "SITA NURSALAMAH",
+                "SITI NAJWA MIFTAHUNNISSA",
+                "SITI SAKINAH",
+                "SITI ZAHRA VIRZINIA",
+                "ULI NUR MALIKA"
+            ],
+            "9A": [
+                "ABDUL MALIK NUR FAUZIAN",
+                "ADEN",
+                "AHMAD FAHMI NUR ROMDONI",
+                "ANANDA SATRIA",
+                "BAIHAQI ALFIANSYAH",
+                "DUPI SAPUTRA",
+                "FADIL PUTRA PRATAMA",
+                "HAFIS MAHARDIKA",
+                "M. ADITYA FIRMANSYAH",
+                "M. RIZKY PABIANDIKA",
+                "M. SAMSUL ABDILLAH",
+                "MOH. FARIES SAPUTRA",
+                "MOHAMAD ZULIANSYAH",
+                "MUCH ARFI KUSUMABHAKTI",
+                "MUHAMAD ARFA RAMADHAN",
+                "MUHAMAD RIDWAN",
+                "MUHAMAD RIZKY FEBRIANSYAH",
+                "MUHAMAD YOGA SAPUTRA",
+                "MUHAMAD ZAYDAN ISHAK AGUS SAPUTRA",
+                "MUHAMMAD FACHRI",
+                "R. MUHAMAD FARHAN ABROR RAMDANI",
+                "RIKO TRIHANDIKA",
+                "SEPTIYAN DWI ANDIKA"
+            ],
+            "9B": [
+                "AIRIN",
+                "ANGELIS SHOOFIYAH ALMAS",
+                "ANJANI",
+                "ARINA PUTRI NURUL LATHIFAH",
+                "DINDA NURHALIZA",
+                "FAHRA AULIA KUSUMA WARDANI",
+                "FITRI SHOFARIAH",
+                "FRISILA NADIA PUTRI",
+                "GHAIDA ADZKIYA NISA AWALUDIN",
+                "GITA NOVA LESTARI",
+                "HANINDITA EKA NURAZKIYA",
+                "HILDA AINI SYIFA",
+                "JASMIN NANDA SOLAHUDIN",
+                "KAYLA MUTIARA RAHMADHANI",
+                "MEILANI DEVA REGINASIVA",
+                "MIKAILA NUR AULIA",
+                "MUTIARA AZAHRA",
+                "NASYWA ADINDA ZHAFIRAH",
+                "NURHILDA",
+                "RAFA AMIRA PUTRI SURYANTO",
+                "RAHMA HAERUNISA",
+                "RIFA ALFIYAH",
+                "RIFILIANA AULIA AKBAR",
+                "SAFA ALTHAFUNNISA",
+                "SILVIANA JANUAR",
+                "SITI TASYA KURNIA SURYAWAN",
+                "TAZQIYA NURAINI",
+                "KAYLA PUTRI RAMADHANI",
+                "ZAHIRA AMALIA HANDAYANI"
+            ],
+            "9C": [
+                "ADI ROHMANSYAH",
+                "ALIF KHAIDAR SOPIAN",
+                "ANDERA DESTA RANDIKA",
+                "BAYU RAMADANY",
+                "FATIH DZAKWAN HILMY",
+                "FAUZI ROHMAN",
+                "IBNU LUKMAN",
+                "IBRAHIM QUSYAIRI",
+                "M. DAFA SYAPUTRA",
+                "MICKHAIEL ROMAN RAYI ALEXANDRIA",
+                "MUCHAMMAD RIZQI ROMADHONA",
+                "MUHAMAD DAHLAN",
+                "MUHAMAD HAIKAL HAFIZUDIN",
+                "MUHAMAD MAULADI SYAFARDA",
+                "MUHAMAD RANDI MAULANA",
+                "MUHAMAD RIZKIA MAULANA",
+                "MUHAMAD RIZWAN",
+                "MUHAMMAD FARHAN SUBKHAN",
+                "MUHAMMAD FATHAN WIEHANSYAH",
+                "MUHAMMAD GILANG SANJAYA",
+                "MUHAMMAD IDUL SAPUTRA",
+                "MUHAMMAD NIZAM HERDIANYSAH",
+                "MUHAMMAD ZIDANE MAULANA",
+                "PANDU SAHID TRIBUWONO",
+                "RENO PERASETIO",
+                "SALMAN ALFARIZI ILYASI"
+            ],
+            "9D": [
+                "ALIKA FITRI RAMADANI",
+                "AROFATUL KASYIFA",
+                "AZIRA AULIA ZAHIRA",
+                "AZZHA ASHSYAHIRA HIDAYAT",
+                "DARA RAYSA",
+                "DILA DWI PUTRAWAN",
+                "DINI BULGIAH",
+                "FANNY RAHAYU",
+                "JULIANA",
+                "KANIA AULIA PUTRI",
+                "NABILA AZKIA",
+                "NAYSILA PUTRI ANDINI",
+                "NISA NAZKIA NISHFANI",
+                "NURUL AZMI",
+                "PUTRI LATIA",
+                "PUTRI NAYLA SHAPIRA",
+                "SIFA NURUL AENI",
+                "SITI AGNIA DZUROHMAH HERMAWAN",
+                "SITI AINI ROHMAH",
+                "SITI ALIYA AZIZAH"
+            ],
+            "10A": [
+                "AISY KARIMA NURHAMIDAH",
+                "ALYA APRILLIANA FIRMANSYAH",
+                "AZKA SYARIFAH",
+                "DAVA RAMADANI PUTRA",
+                "DIAN RAMADHANI",
+                "DWI PORTUNA SUTIRAGEN",
+                "HALIMATU SA'DIAH",
+                "KARISMA LAILI",
+                "KEYZA INAYLA ARESTYA",
+                "M. RAFKA SATYA PUTRA",
+                "MEYLITA ANGGRAINI",
+                "MILA SRI MULYANI",
+                "MISKY DZAKIA",
+                "MUHAMAD KAMIL",
+                "MUHAMAD SABAN NURUL ARIPIN",
+                "MUHAMMAD DENA AWALUDIN",
+                "MUHAMMAD FAJARUL A'DILAH",
+                "MUHAMMAD NARDIANSYAH",
+                "MUHAMMAD SYAFEI NURALI",
+                "MUHAMMAD YAZRIL",
+                "MUHAMMAD ZIKRI",
+                "NADYA WULANSARI",
+                "RABIATUL JANAAH",
+                "RISKA SITI AZZAHRA",
+                "SABRINA AULIA PUTRI",
+                "SAHLA INTAN NURHIDAYAH",
+                "SITI NUR AIFA NAIMA",
+                "SITI NUR ASYIFA YULFIANTI",
+                "SITI NURHALIMAH"
+            ],
+            "10B": [
+                "DELA PUSPITA",
+                "DHIKA PRATAMA",
+                "FEBRIAN MAULADHAN",
+                "HAIKAL JANUAR",
+                "IBNATY TSANIYATIN",
+                "INTAN NURHAYATI",
+                "MAURA NUR APRILLIA",
+                "MUHAMMAD ALFIANSYAH",
+                "MUHAMMAD FAJAR RAMADHAN",
+                "MUHAMMAD HAIKAL AMBADRI",
+                "MUHAMMAD REYHAN",
+                "MUHAMMAD SYAHDAN ALBIN MUZZAKY",
+                "NAFISAH NURFADILAH",
+                "NAYA AZZAHRA ALATTAS",
+                "RAHVA SANIADI IBRAHIM",
+                "RASYA WARDATULWAHDAH",
+                "RIANTI OKTAPIANI",
+                "SALWA HILDAYANTI",
+                "SITI NURHIKMAH",
+                "SITI PATIMAH",
+                "WARDATUL JANNAH ALWARDIYI",
+                "ZIHAD GHAZALBA",
+                "RAFA AULIA IHSAN"
+            ],
+            "11A": [
+                "ADEN MUHAMMAD SYAPUTRA",
+                "ADITIA BAYU PUTRA",
+                "AFDALUL SUARIL HAMDI",
+                "AHSYAH THAULAN AL-MA'MUNI",
+                "AKBAR TAZUDIN",
+                "ARKAN FATHIY ROZIN",
+                "ASLAMIAH",
+                "CINDY DARA RIFQIYYATI",
+                "FARHAN HAFIFURAHMAN EFENDI",
+                "HAMALTI NURANNABIYAH BALQIS",
+                "MUHAMAD DIMAS ARDIANSYAH",
+                "MUHAMAD IRGI HARDYANSYAH",
+                "MUHAMAD RIZKI",
+                "PUTRI JUNIE PRATIWI",
+                "SHERLY LAKSANA PUTRI",
+                "SITI MAEMUNAH",
+                "YULIA PUSPITASARI",
+                "ZAHRATUSSYITA APRILIA"
+            ],
+            "11B": [
+                "ALDIANSYAH",
+                "ANDINI PUTRI SABILA",
+                "ANDINI YULIANA FEBRIANTI",
+                "ASTI ANDJANI UMMUSTAWAIYAH",
+                "BAYU TRISNA",
+                "DILLA DZAKIYA PUTRI KUSNADI",
+                "GALANG MAULANA IBRAHIM",
+                "HILMAN FAZRI",
+                "IRMA INDRI  APRIANI",
+                "M. RIDHO ARIL CANCI",
+                "M. RIZKI RAMDANI",
+                "MALIK ABDULLAH",
+                "MAULANA JAZILY",
+                "MUHAMAD DIKI TIRANSYAH",
+                "MUHAMAD DIMAS RAMDANY SAPUTRA",
+                "MUHAMMAD AFDHAL ZINDAN",
+                "MUHAMMAD AFRIZAL LUTHFI ASSIDIQ",
+                "MUHAMMAD ALIF ALFIANDI",
+                "MUHAMMAD BAQIR",
+                "MUHAMMAD IKHSAN AKBARI",
+                "MUHAMMAD RIZKI DISTIANSYAH",
+                "NABILA SYAFIRA AZMI",
+                "RIZQI MAULANA",
+                "SIFA SITI FATIMAH",
+                "SITI HALIMATUSYAFIRA",
+                "NADIA PERMATA SARI",
+                "ABDILLAH ALHUSNI",
+                "AKBAR ILHAM GUSTIANA"
+            ],
+            "12A": [
+                "AGISTA PUTRI",
+                "AISYAH IMRO'ATU SANIYYAH",
+                "ASYFA NURUL RAHMA",
+                "HAIKAL ATMA SYAKUR",
+                "M YUSUF MAULANA ASY ARIE",
+                "M. HAIKAL FAUZAN",
+                "MUHAMAD DION PRATAMA",
+                "MUHAMAD FIKRI ANSYATHI",
+                "MUHAMMAD MARLO ABBAS BILYAKHSYI",
+                "MUHAMMAD MUNZIR TAMAM",
+                "MUTIA AZ ZAHRA INSYIRAH IRBA",
+                "NABIL ALFARIZI",
+                "NADYLA ZAHRATUL JANNAH SOMANTRI",
+                "NAFLA MAULIDIA",
+                "NIJMA ALIFATUL ULYA",
+                "NUR HAFIFA MAERULIA ASSANY",
+                "NURMALA SUKMAWARDANA",
+                "NURUL AZIZAH",
+                "NURUL SAKINAH",
+                "RIANI",
+                "SABRINA ZULFA YAQUTA",
+                "SEPTIAN RAMDANI",
+                "SERLA MAULIA",
+                "SITI AJENG MAULIA",
+                "SULASTRI NAZWA APRIANI",
+                "SITI LAILATUL MUTMA'INAH",
+                "ALFATH HUDZAIFAH PRADIPTA",
+                "INDAH NAZROTUSSYFA",
+                "DESSI NURLIYA JAYA"
+            ],
+            "12B": [
+                "ADE SYAFIRA RAHMAWATI",
+                "ALFIA RASIKA PUTRI",
+                "ANGGI ANGGRAENI",
+                "ANISA FITRIA",
+                "ARIF FATHURROHMAN",
+                "AUDIA AZZAHRA",
+                "AZKA AZKIYATUL AZKIA",
+                "INDAH CAHAYA",
+                "MOCH. FADLAN SYAHWALAN PUTRA",
+                "MUHAMAD RAIHAN YUDISTIRA",
+                "MUHAMMAD WAHYU HAMDANI",
+                "MUSTOPA MUCTAR",
+                "NIRA NURFAUZIAH",
+                "NUR DELIS MUHWAN",
+                "NURSIAMI",
+                "RISNA MAULIDA",
+                "SAHRA AGUSTIN",
+                "SILMI LESTARI",
+                "SITI SULASTRI",
+                "SITI YUMNA",
+                "MUHAMAD IRFAN FAKHRI",
+                "MUHAMMAD FATHY RAMADHAN",
+                "DINDA SEKAR MUTIA"
+            ]
+        };
+
+        // Daftar nama hari dalam bahasa Indonesia
+        const namaHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+        // Variabel global
+        let currentId = 4;
+        let currentFilterKelas = "";
+        let currentFilterTanggal = "";
+        let currentFilterTanggalMulai = "";
+        let currentFilterTanggalSelesai = "";
+        let currentFilterStatus = "";
+        let selectedDataId = null;
+        let selectedDataForStatusUpdate = null;
+        let searchType = "daily";
+        let kelasYangAkanDihapus = null;
+        let hariPelanggaranCounter = 0;
+
+        // FUNGSI UTAMA
+
+        // Fungsi untuk mendapatkan nama hari dari tanggal
+        function getHariFromDate(dateString) {
+            const date = new Date(dateString);
+            return namaHari[date.getDay()];
+        }
+
+        // Fungsi untuk mendapatkan wali kelas berdasarkan kelas
+        function getWaliKelasByKelas(kelas) {
+            return mappingKelasWaliKelas[kelas] || "Belum ditentukan";
+        }
+
+        // Fungsi untuk validasi pelanggaran ganda
+        function validateDuplicatePelanggaran(namaSiswa, tanggal, pelanggaran, idToExclude = null) {
+            // Cek apakah siswa sudah memiliki pelanggaran di tanggal yang sama
+            const existingPelanggaran = dataPelanggaran.find(item => 
+                item.namaSiswa === namaSiswa && 
+                item.tanggal === tanggal && 
+                item.pelanggaran === pelanggaran &&
+                (idToExclude === null || item.id !== idToExclude)
+            );
+            
+            return existingPelanggaran ? existingPelanggaran : null;
+        }
+
+        // Fungsi untuk format tanggal untuk laporan
+        function formatDateForReport(dateString) {
+            const date = new Date(dateString);
+            const day = date.getDate();
+            const month = date.toLocaleDateString('id-ID', { month: 'short' });
+            const year = date.getFullYear();
+            
+            // Singkatan bulan dalam bahasa Indonesia
+            const monthNames = {
+                'Jan': 'Jan',
+                'Feb': 'Feb',
+                'Mar': 'Mar',
+                'Apr': 'Apr',
+                'Mei': 'Mei',
+                'Jun': 'Jun',
+                'Jul': 'Jul',
+                'Agu': 'Agu',
+                'Sep': 'Sep',
+                'Okt': 'Okt',
+                'Nov': 'Nov',
+                'Des': 'Des'
+            };
+            
+            const monthShort = month.substring(0, 3);
+            const monthFormatted = monthNames[monthShort] || monthShort;
+            
+            return `${day} ${monthFormatted} ${year}`;
+        }
+
+        // Fungsi untuk setup auto-save
+        function setupAutoSave() {
+            // Auto-save setiap 30 detik
+            setInterval(() => {
+                saveToLocalStorage();
+                showAutoSaveIndicator();
+            }, 30000);
+            
+            // Save saat pengguna meninggalkan halaman
+            window.addEventListener('beforeunload', function(e) {
+                saveToLocalStorage();
+            });
+        }
+
+        // Fungsi untuk menampilkan indikator auto-save
+        function showAutoSaveIndicator() {
+            const indicator = document.getElementById('autoSaveIndicator');
+            indicator.style.display = 'block';
+            
+            setTimeout(() => {
+                indicator.style.display = 'none';
+            }, 2000);
+        }
+
+        // FUNGSI UNTUK MULTI HARI PELANGGARAN
+
+        // Fungsi untuk membuat dropdown pelanggaran
+        function createPelanggaranDropdown(selectedValue = "") {
+            const select = document.createElement('select');
+            select.className = 'pelanggaran-select';
+            select.required = true;
+            
+            // Tambahkan opsi default
+            const defaultOption = document.createElement('option');
+            defaultOption.value = "";
+            defaultOption.textContent = "Pilih Jenis Pelanggaran";
+            select.appendChild(defaultOption);
+            
+            // Tambahkan jenis pelanggaran default
+            const defaultPelanggaran = ["Tidak Shalat Dhuha", "Tidak Shalat Zhuhur", "Tidak Shalat Dhuha+Zhuhur"];
+            defaultPelanggaran.forEach(jenis => {
+                const option = document.createElement('option');
+                option.value = jenis;
+                option.textContent = jenis;
+                if (selectedValue === jenis) option.selected = true;
+                select.appendChild(option);
+            });
+            
+            // Tambahkan jenis pelanggaran tambahan
+            daftarJenisPelanggaranTambahan.forEach(jenis => {
+                const option = document.createElement('option');
+                option.value = jenis;
+                option.textContent = jenis;
+                if (selectedValue === jenis) option.selected = true;
+                select.appendChild(option);
+            });
+            
+            // Tambahkan opsi "lainnya"
+            const lainnyaOption = document.createElement('option');
+            lainnyaOption.value = 'lainnya';
+            lainnyaOption.textContent = 'Lainnya (tulis manual)';
+            if (selectedValue === 'lainnya') lainnyaOption.selected = true;
+            select.appendChild(lainnyaOption);
+            
+            return select;
+        }
+
+        // Fungsi untuk membuat item hari-pelanggaran
+        function createHariPelanggaranItem(tanggal = "", hari = "", pelanggaranList = []) {
+            hariPelanggaranCounter++;
+            const itemId = `hari-pelanggaran-${hariPelanggaranCounter}`;
+            
+            const item = document.createElement('div');
+            item.className = 'hari-pelanggaran-item';
+            item.id = itemId;
+            
+            // Jika tanggal kosong, gunakan tanggal hari ini
+            if (!tanggal) {
+                const today = new Date().toISOString().split('T')[0];
+                tanggal = today;
+                hari = getHariFromDate(today);
+            }
+            
+            // Jika pelanggaranList kosong, buat satu item kosong
+            if (pelanggaranList.length === 0) {
+                pelanggaranList = [""];
+            }
+            
+            // Buat HTML untuk item
+            item.innerHTML = `
+                <div class="hari-pelanggaran-header">
+                    <div class="hari-pelanggaran-title">
+                        <i class="fas fa-calendar-day"></i>
+                        <input type="date" class="tanggal-input" value="${tanggal}" style="padding: 5px; border-radius: 4px; border: 1px solid #ddd;">
+                        <input type="text" class="hari-input" value="${hari}" readonly style="width: 100px; padding: 5px; background-color: #f8f9fa; border: none;">
+                    </div>
+                    <button type="button" class="hapus-hari-btn" data-item-id="${itemId}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="pelanggaran-list" id="pelanggaran-list-${hariPelanggaranCounter}">
+                    <!-- List pelanggaran akan diisi oleh JavaScript -->
+                </div>
+                <button type="button" class="tambah-pelanggaran-btn" data-hari-id="${itemId}">
+                    <i class="fas fa-plus"></i> Tambah Pelanggaran Lainnya
+                </button>
+            `;
+            
+            // Tambahkan event listener untuk tanggal input
+            const tanggalInput = item.querySelector('.tanggal-input');
+            const hariInput = item.querySelector('.hari-input');
+            
+            tanggalInput.addEventListener('change', function() {
+                const selectedDate = this.value;
+                const hariName = getHariFromDate(selectedDate);
+                hariInput.value = hariName;
+            });
+            
+            // Tambahkan event listener untuk tombol hapus hari
+            const hapusBtn = item.querySelector('.hapus-hari-btn');
+            hapusBtn.addEventListener('click', function() {
+                const itemId = this.getAttribute('data-item-id');
+                const itemToRemove = document.getElementById(itemId);
+                if (itemToRemove && document.querySelectorAll('.hari-pelanggaran-item').length > 1) {
+                    itemToRemove.remove();
+                    updateBatchAddContainer();
+                }
+            });
+            
+            // Tambahkan event listener untuk tombol tambah pelanggaran
+            const tambahBtn = item.querySelector('.tambah-pelanggaran-btn');
+            tambahBtn.addEventListener('click', function() {
+                const hariId = this.getAttribute('data-hari-id');
+                addPelanggaranToHari(hariId);
+            });
+            
+            // Tambahkan pelanggaran ke list
+            const pelanggaranListContainer = item.querySelector('.pelanggaran-list');
+            pelanggaranList.forEach((pelanggaran, index) => {
+                addPelanggaranToContainer(pelanggaranListContainer, pelanggaran, itemId);
+            });
+            
+            return item;
+        }
+
+        // Fungsi untuk menambahkan pelanggaran ke container
+        function addPelanggaranToContainer(container, pelanggaranValue = "", hariId) {
+            const pelanggaranItem = document.createElement('div');
+            pelanggaranItem.className = 'pelanggaran-item';
+            
+            // Buat dropdown pelanggaran
+            const select = createPelanggaranDropdown(pelanggaranValue);
+            
+            // Buat tombol hapus
+            const hapusBtn = document.createElement('button');
+            hapusBtn.type = 'button';
+            hapusBtn.className = 'hapus-pelanggaran-btn';
+            hapusBtn.innerHTML = '<i class="fas fa-times"></i>';
+            
+            // Tambahkan event listener untuk tombol hapus
+            hapusBtn.addEventListener('click', function() {
+                if (container.querySelectorAll('.pelanggaran-item').length > 1) {
+                    pelanggaranItem.remove();
+                } else {
+                    // Jika hanya satu item, reset dropdown
+                    select.value = "";
+                }
+            });
+            
+            // Tambahkan elemen ke item
+            pelanggaranItem.appendChild(select);
+            pelanggaranItem.appendChild(hapusBtn);
+            
+            // Tambahkan item ke container
+            container.appendChild(pelanggaranItem);
+        }
+
+        // Fungsi untuk menambahkan pelanggaran ke hari tertentu
+        function addPelanggaranToHari(hariId) {
+            const item = document.getElementById(hariId);
+            if (!item) return;
+            
+            const pelanggaranList = item.querySelector('.pelanggaran-list');
+            addPelanggaranToContainer(pelanggaranList, "", hariId);
+        }
+
+        // Fungsi untuk setup multi hari pelanggaran
+        function setupMultiHariPelanggaran() {
+            const container = document.getElementById('hariPelanggaranContainer');
+            const btnTambahHariManual = document.getElementById('btnTambahHariManual');
+            const btnTampilkanHari = document.getElementById('btnTampilkanHari');
+            const btnTambahSemuaHari = document.getElementById('btnTambahSemuaHari');
+            const btnBatchAdd = document.getElementById('btnBatchAdd');
+            
+            // Kosongkan container
+            container.innerHTML = '';
+            hariPelanggaranCounter = 0;
+            
+            // Tambahkan item pertama
+            const firstItem = createHariPelanggaranItem();
+            container.appendChild(firstItem);
+            
+            // Event listener untuk tombol tambah hari manual
+            btnTambahHariManual.addEventListener('click', function() {
+                const newItem = createHariPelanggaranItem();
+                container.appendChild(newItem);
+                updateBatchAddContainer();
+            });
+            
+            // Event listener untuk tombol tampilkan hari
+            btnTampilkanHari.addEventListener('click', function() {
+                const tanggalMulai = document.getElementById('tanggalMulai').value;
+                const tanggalSelesai = document.getElementById('tanggalSelesai').value;
+                
+                if (!tanggalMulai || !tanggalSelesai) {
+                    alert('Harap isi tanggal mulai dan tanggal selesai');
+                    return;
+                }
+                
+                if (new Date(tanggalMulai) > new Date(tanggalSelesai)) {
+                    alert('Tanggal mulai tidak boleh lebih besar dari tanggal selesai');
+                    return;
+                }
+                
+                // Tampilkan opsi tanggal
+                showDateOptions(tanggalMulai, tanggalSelesai);
+            });
+            
+            // Event listener untuk tombol tambah semua hari
+            btnTambahSemuaHari.addEventListener('click', function() {
+                const tanggalMulai = document.getElementById('tanggalMulai').value;
+                const tanggalSelesai = document.getElementById('tanggalSelesai').value;
+                
+                if (!tanggalMulai || !tanggalSelesai) {
+                    alert('Harap isi tanggal mulai dan tanggal selesai terlebih dahulu');
+                    return;
+                }
+                
+                // Kosongkan container
+                container.innerHTML = '';
+                hariPelanggaranCounter = 0;
+                
+                // Tambahkan semua hari dalam rentang
+                const startDate = new Date(tanggalMulai);
+                const endDate = new Date(tanggalSelesai);
+                
+                for (let date = new Date(startDate); date <= endDate; date.setDate(date.getDate() + 1)) {
+                    const dateString = date.toISOString().split('T')[0];
+                    const hari = getHariFromDate(dateString);
+                    
+                    const newItem = createHariPelanggaranItem(dateString, hari);
+                    container.appendChild(newItem);
+                }
+                
+                // Update batch add container
+                updateBatchAddContainer();
+            });
+            
+            // Event listener untuk tombol batch add
+            btnBatchAdd.addEventListener('click', function() {
+                const batchPelanggaran = document.getElementById('batchPelanggaran').value;
+                
+                if (!batchPelanggaran) {
+                    alert('Harap pilih jenis pelanggaran untuk ditambahkan');
+                    return;
+                }
+                
+                // Tambahkan pelanggaran ke semua hari
+                const hariItems = document.querySelectorAll('.hari-pelanggaran-item');
+                hariItems.forEach(item => {
+                    const pelanggaranList = item.querySelector('.pelanggaran-list');
+                    
+                    // Kosongkan list terlebih dahulu
+                    pelanggaranList.innerHTML = '';
+                    
+                    // Tambahkan pelanggaran
+                    addPelanggaranToContainer(pelanggaranList, batchPelanggaran, item.id);
+                });
+                
+                showToast(`Pelanggaran "${batchPelanggaran}" berhasil ditambahkan ke semua hari`);
+            });
+            
+            // Setup dropdown batch pelanggaran
+            updateBatchPelanggaranDropdown();
+        }
+
+        // Fungsi untuk menampilkan opsi tanggal
+        function showDateOptions(tanggalMulai, tanggalSelesai) {
+            const dateOptions = document.getElementById('dateOptions');
+            dateOptions.innerHTML = '';
+            
+            const startDate = new Date(tanggalMulai);
+            const endDate = new Date(tanggalSelesai);
+            
+            // Hitung jumlah hari
+            const diffTime = Math.abs(endDate - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+            
+            if (diffDays > 14) {
+                alert('Rentang tanggal maksimal 14 hari');
+                return;
+            }
+            
+            // Tampilkan opsi tanggal
+            dateOptions.style.display = 'flex';
+            
+            for (let i = 0; i < diffDays; i++) {
+                const currentDate = new Date(startDate);
+                currentDate.setDate(startDate.getDate() + i);
+                
+                const dateString = currentDate.toISOString().split('T')[0];
+                const day = currentDate.getDate();
+                const month = currentDate.toLocaleDateString('id-ID', { month: 'short' });
+                const hari = getHariFromDate(dateString);
+                
+                const dateOption = document.createElement('div');
+                dateOption.className = 'date-option';
+                dateOption.textContent = `${hari}, ${day} ${month}`;
+                dateOption.setAttribute('data-date', dateString);
+                dateOption.setAttribute('data-hari', hari);
+                
+                // Event listener untuk opsi tanggal
+                dateOption.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+                
+                dateOptions.appendChild(dateOption);
+            }
+            
+            // Tambahkan tombol tambah hari terpilih
+            const addSelectedBtn = document.createElement('button');
+            addSelectedBtn.className = 'btn btn-success';
+            addSelectedBtn.innerHTML = '<i class="fas fa-plus"></i> Tambah Hari Terpilih';
+            addSelectedBtn.style.marginTop = '10px';
+            
+            addSelectedBtn.addEventListener('click', function() {
+                const selectedDates = document.querySelectorAll('.date-option.active');
+                
+                if (selectedDates.length === 0) {
+                    alert('Harap pilih minimal satu tanggal');
+                    return;
+                }
+                
+                // Tambahkan hari terpilih
+                selectedDates.forEach(option => {
+                    const dateString = option.getAttribute('data-date');
+                    const hari = option.getAttribute('data-hari');
+                    
+                    const newItem = createHariPelanggaranItem(dateString, hari);
+                    document.getElementById('hariPelanggaranContainer').appendChild(newItem);
+                });
+                
+                // Reset selection
+                document.querySelectorAll('.date-option').forEach(opt => opt.classList.remove('active'));
+                dateOptions.style.display = 'none';
+                
+                // Update batch add container
+                updateBatchAddContainer();
+                
+                showToast(`${selectedDates.length} hari berhasil ditambahkan`);
+            });
+            
+            dateOptions.appendChild(addSelectedBtn);
+        }
+
+        // Fungsi untuk update batch pelanggaran dropdown
+        function updateBatchPelanggaranDropdown() {
+            const batchSelect = document.getElementById('batchPelanggaran');
+            batchSelect.innerHTML = '<option value="">Pilih Jenis Pelanggaran</option>';
+            
+            // Tambahkan jenis pelanggaran default
+            const defaultPelanggaran = ["Tidak Shalat Dhuha", "Tidak Shalat Zhuhur", "Tidak Shalat Dhuha+Zhuhur"];
+            defaultPelanggaran.forEach(jenis => {
+                const option = document.createElement('option');
+                option.value = jenis;
+                option.textContent = jenis;
+                batchSelect.appendChild(option);
+            });
+            
+            // Tambahkan jenis pelanggaran tambahan
+            daftarJenisPelanggaranTambahan.forEach(jenis => {
+                const option = document.createElement('option');
+                option.value = jenis;
+                option.textContent = jenis;
+                batchSelect.appendChild(option);
+            });
+        }
+
+        // Fungsi untuk update batch add container visibility
+        function updateBatchAddContainer() {
+            const batchContainer = document.getElementById('batchAddContainer');
+            const hariItems = document.querySelectorAll('.hari-pelanggaran-item');
+            
+            if (hariItems.length > 1) {
+                batchContainer.style.display = 'block';
+            } else {
+                batchContainer.style.display = 'none';
+            }
+        }
+
+        // FUNGSI RENDER DATA
+
+        // Fungsi untuk update dropdown nama siswa berdasarkan kelas
+        function updateNamaSiswaDropdown() {
+            const kelasSelect = document.getElementById('kelas');
+            const namaSiswaSelect = document.getElementById('namaSiswa');
+            const selectedKelas = kelasSelect.value;
+            
+            // Kosongkan dropdown nama siswa
+            namaSiswaSelect.innerHTML = '<option value="">Pilih Nama Siswa</option>';
+            
+            if (selectedKelas && dataSiswa[selectedKelas]) {
+                // Tambahkan opsi nama siswa berdasarkan kelas
+                dataSiswa[selectedKelas].forEach(nama => {
+                    const option = document.createElement('option');
+                    option.value = nama;
+                    option.textContent = nama;
+                    namaSiswaSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Fungsi untuk render daftar kelas ke semua dropdown
+        function renderDaftarKelas() {
+            // Urutkan kelas
+            daftarKelas.sort((a, b) => {
+                // Ekstrak angka dan huruf dari kelas
+                const numA = parseInt(a.match(/\d+/)[0]);
+                const numB = parseInt(b.match(/\d+/)[0]);
+                const letterA = a.match(/[A-Za-z]+/)[0];
+                const letterB = b.match(/[A-Za-z]+/)[0];
+                
+                if (numA !== numB) return numA - numB;
+                return letterA.localeCompare(letterB);
+            });
+            
+            // Update dropdown filter kelas
+            const filterKelasSelect = document.getElementById('filterKelas');
+            filterKelasSelect.innerHTML = '<option value="">Semua Kelas</option>';
+            
+            daftarKelas.forEach(kelas => {
+                const option = document.createElement('option');
+                option.value = kelas;
+                option.textContent = kelas;
+                if (kelas === "12B") option.selected = true;
+                filterKelasSelect.appendChild(option);
+            });
+            
+            // Update dropdown kelas di form tambah data
+            const kelasSelect = document.getElementById('kelas');
+            kelasSelect.innerHTML = '<option value="">Pilih Kelas</option>';
+            
+            daftarKelas.forEach(kelas => {
+                const option = document.createElement('option');
+                option.value = kelas;
+                option.textContent = kelas;
+                if (kelas === "12B") option.selected = true;
+                kelasSelect.appendChild(option);
+            });
+            
+            // Update dropdown kelas di statistik
+            const statKelasSelect = document.getElementById('statKelas');
+            statKelasSelect.innerHTML = '<option value="">Semua Kelas</option>';
+            
+            daftarKelas.forEach(kelas => {
+                const option = document.createElement('option');
+                option.value = kelas;
+                option.textContent = kelas;
+                statKelasSelect.appendChild(option);
+            });
+            
+            // Update statistik jumlah kelas
+            document.getElementById('totalKelas').textContent = daftarKelas.length;
+            
+            // Render daftar kelas di tab pengaturan
+            renderKelasList();
+            
+            // Update mapping container
+            renderMappingContainer();
+            
+            // Update dropdown nama siswa
+            updateNamaSiswaDropdown();
+        }
+
+        // Fungsi untuk render daftar kelas di tab pengaturan
+        function renderKelasList() {
+            const kelasList = document.getElementById('kelasList');
+            kelasList.innerHTML = '';
+            
+            // Hitung jumlah siswa per kelas
+            const siswaPerKelas = {};
+            dataPelanggaran.forEach(item => {
+                if (!siswaPerKelas[item.kelas]) {
+                    siswaPerKelas[item.kelas] = new Set();
+                }
+                siswaPerKelas[item.kelas].add(item.namaSiswa);
+            });
+            
+            daftarKelas.forEach((kelas, index) => {
+                const jumlahSiswa = siswaPerKelas[kelas] ? siswaPerKelas[kelas].size : 0;
+                const jumlahPelanggaran = dataPelanggaran.filter(item => item.kelas === kelas).length;
+                const waliKelas = getWaliKelasByKelas(kelas);
+                
+                const item = document.createElement('div');
+                item.className = `kelas-item ${jumlahPelanggaran > 0 ? 'kelas-with-data' : ''}`;
+                item.innerHTML = `
+                    ${kelas}
+                    <span class="student-count" title="Wali Kelas: ${waliKelas}">${waliKelas.split(',')[0]}</span>
+                    ${jumlahSiswa > 0 ? `<span class="student-count" title="${jumlahSiswa} siswa">${jumlahSiswa} siswa</span>` : ''}
+                    ${jumlahPelanggaran > 0 ? `<span class="student-count" title="${jumlahPelanggaran} pelanggaran">${jumlahPelanggaran} pelanggaran</span>` : ''}
+                    <button onclick="hapusKelas('${kelas}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                kelasList.appendChild(item);
+            });
+        }
+
+        // Fungsi untuk render daftar wali kelas
+        function renderDaftarWaliKelas() {
+            const waliKelasList = document.getElementById('waliKelasList');
+            waliKelasList.innerHTML = '';
+            
+            daftarWaliKelas.forEach((waliKelas, index) => {
+                // Hitung jumlah kelas yang diajar oleh wali kelas ini
+                const kelasWaliKelas = [];
+                for (const kelas in mappingKelasWaliKelas) {
+                    if (mappingKelasWaliKelas[kelas] === waliKelas) {
+                        kelasWaliKelas.push(kelas);
+                    }
+                }
+                
+                const item = document.createElement('div');
+                item.className = `wali-kelas-item ${kelasWaliKelas.length > 0 ? 'wali-kelas-automatic' : ''}`;
+                item.innerHTML = `
+                    ${waliKelas}
+                    ${kelasWaliKelas.length > 0 ? `<span class="student-count" title="Mengajar ${kelasWaliKelas.join(', ')}">${kelasWaliKelas.length} kelas</span>` : ''}
+                    <button onclick="hapusWaliKelas('${waliKelas}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                waliKelasList.appendChild(item);
+            });
+            
+            // Update mapping container
+            renderMappingContainer();
+        }
+
+        // Fungsi untuk render mapping container
+        function renderMappingContainer() {
+            const mappingContainer = document.getElementById('mappingContainer');
+            mappingContainer.innerHTML = '';
+            
+            if (daftarKelas.length === 0) {
+                mappingContainer.innerHTML = '<p>Belum ada kelas yang tersedia. Tambahkan kelas terlebih dahulu.</p>';
+                return;
+            }
+            
+            if (daftarWaliKelas.length === 0) {
+                mappingContainer.innerHTML = '<p>Belum ada wali kelas yang tersedia. Tambahkan wali kelas terlebih dahulu.</p>';
+                return;
+            }
+            
+            // Buat tabel mapping
+            const table = document.createElement('table');
+            table.className = 'wali-kelas-mapping-table';
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Kelas</th>
+                        <th>Wali Kelas</th>
+                    </tr>
+                </thead>
+                <tbody id="mappingTableBody">
+                    <!-- Data mapping akan diisi oleh JavaScript -->
+                </tbody>
+            `;
+            
+            mappingContainer.appendChild(table);
+            
+            // Isi tabel mapping
+            const tableBody = document.getElementById('mappingTableBody');
+            tableBody.innerHTML = '';
+            
+            daftarKelas.forEach(kelas => {
+                const row = document.createElement('tr');
+                
+                const currentWaliKelas = getWaliKelasByKelas(kelas);
+                
+                row.innerHTML = `
+                    <td style="font-weight: bold;">${kelas}</td>
+                    <td>
+                        <select class="wali-kelas-select" data-kelas="${kelas}">
+                            <option value="">-- Pilih Wali Kelas --</option>
+                            ${daftarWaliKelas.map(waliKelas => 
+                                `<option value="${waliKelas}" ${currentWaliKelas === waliKelas ? 'selected' : ''}>${waliKelas}</option>`
+                            ).join('')}
+                        </select>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk render daftar jenis pelanggaran
+        function renderJenisPelanggaranList() {
+            const jenisPelanggaranList = document.getElementById('jenisPelanggaranList');
+            jenisPelanggaranList.innerHTML = '';
+            
+            daftarJenisPelanggaranTambahan.forEach((jenis, index) => {
+                // Hitung berapa kali pelanggaran ini muncul
+                const jumlah = dataPelanggaran.filter(item => item.pelanggaran === jenis).length;
+                
+                const item = document.createElement('div');
+                item.className = 'kelas-item';
+                item.innerHTML = `
+                    ${jenis}
+                    ${jumlah > 0 ? `<span class="student-count" title="${jumlah} kali">${jumlah}x</span>` : ''}
+                    <button onclick="hapusJenisPelanggaran(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                jenisPelanggaranList.appendChild(item);
+            });
+            
+            // Update batch pelanggaran dropdown
+            updateBatchPelanggaranDropdown();
+        }
+
+        // Fungsi untuk update wali kelas otomatis berdasarkan kelas yang dipilih
+        function updateWaliKelasOtomatis() {
+            const kelasSelect = document.getElementById('kelas');
+            const waliKelasInput = document.getElementById('waliKelas');
+            
+            if (kelasSelect.value) {
+                const waliKelas = getWaliKelasByKelas(kelasSelect.value);
+                waliKelasInput.value = waliKelas;
+            } else {
+                waliKelasInput.value = '';
+            }
+        }
+
+        // Fungsi untuk update status selection
+        function updateStatusSelection() {
+            const statusOptions = document.querySelectorAll('.status-option');
+            const statusInput = document.getElementById('status');
+            
+            statusOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Hapus active dari semua options
+                    statusOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Tambah active ke yang diklik
+                    this.classList.add('active');
+                    
+                    // Update value hidden input
+                    statusInput.value = this.getAttribute('data-value');
+                });
+            });
+        }
+
+        // Fungsi untuk menampilkan data ke tabel
+        function renderTable() {
+            const tableBody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            
+            // Filter data
+            let filteredData = dataPelanggaran;
+            
+            // Filter berdasarkan kelas
+            if (currentFilterKelas) {
+                filteredData = filteredData.filter(item => item.kelas === currentFilterKelas);
+            }
+            
+            // Filter berdasarkan status
+            if (currentFilterStatus) {
+                filteredData = filteredData.filter(item => item.status === currentFilterStatus);
+            }
+            
+            // Filter berdasarkan tanggal (harian atau mingguan)
+            if (searchType === "daily" && currentFilterTanggal) {
+                filteredData = filteredData.filter(item => item.tanggal === currentFilterTanggal);
+            } else if (searchType === "weekly" && currentFilterTanggalMulai && currentFilterTanggalSelesai) {
+                filteredData = filteredData.filter(item => {
+                    return item.tanggal >= currentFilterTanggalMulai && item.tanggal <= currentFilterTanggalSelesai;
+                });
+            }
+            
+            // Update statistik
+            updateStats(filteredData);
+            
+            // Jika tidak ada data
+            if (filteredData.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // Render data ke tabel
+            tableBody.innerHTML = '';
+            filteredData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${formatDate(item.tanggal)}</td>
+                    <td><span class="hari-display">${item.hari}</span></td>
+                    <td><strong>${item.namaSiswa}</strong></td>
+                    <td>${item.kelas}</td>
+                    <td>${item.pelanggaran.substring(0, 30)}${item.pelanggaran.length > 30 ? '...' : ''}</td>
+                    <td>${item.tindakLanjut ? item.tindakLanjut.substring(0, 30) + (item.tindakLanjut.length > 30 ? '...' : '') : '-'}</td>
+                    <td>
+                        <span class="status-badge status-${item.status.toLowerCase()}">${item.status}</span>
+                        <div class="quick-status-update">
+                            <button class="quick-status-btn pending" onclick="quickUpdateStatus(${item.id}, 'Pending')" title="Set ke Pending">P</button>
+                            <button class="quick-status-btn selesai" onclick="quickUpdateStatus(${item.id}, 'Selesai')" title="Set ke Selesai">S</button>
+                        </div>
+                    </td>
+                    <td>${item.waliKelas}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn view" onclick="viewDetail(${item.id})">
+                                <i class="fas fa-eye"></i> Lihat
+                            </button>
+                            <button class="action-btn edit" onclick="editData(${item.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="action-btn update-status" onclick="updateStatusModal(${item.id})">
+                                <i class="fas fa-sync-alt"></i> Status
+                            </button>
+                            <button class="action-btn delete" onclick="deleteData(${item.id})">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk update statistik
+        function updateStats(data) {
+            const total = dataPelanggaran.length;
+            const pending = dataPelanggaran.filter(item => item.status === 'Pending').length;
+            const selesai = dataPelanggaran.filter(item => item.status === 'Selesai').length;
+            
+            document.getElementById('totalPelanggaran').textContent = total;
+            document.getElementById('totalPending').textContent = pending;
+            document.getElementById('totalSelesai').textContent = selesai;
+            document.getElementById('totalKelas').textContent = daftarKelas.length;
+        }
+
+        // Fungsi untuk format tanggal
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', { 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric' 
+            });
+        }
+
+        // Fungsi untuk format tanggal lengkap dengan hari
+        function formatDateWithDay(dateString, hari) {
+            const date = new Date(dateString);
+            const day = date.getDate();
+            const month = date.toLocaleDateString('id-ID', { month: 'long' });
+            const year = date.getFullYear();
+            return `${hari}, ${day} ${month} ${year}`;
+        }
+
+        // FUNGSI CRUD DATA
+
+        // Fungsi untuk menambah data baru dengan multi hari pelanggaran
+        function tambahDataMultiHari(dataArray) {
+            dataArray.forEach(data => {
+                data.id = currentId++;
+                dataPelanggaran.push(data);
+            });
+            
+            saveToLocalStorage();
+            renderTable();
+            updateStatistik();
+            renderKelasList();
+            showToast(`${dataArray.length} data pelanggaran berhasil ditambahkan!`);
+            
+            // Reset form
+            document.getElementById('formTambahData').reset();
+            
+            // Reset multi hari pelanggaran
+            setupMultiHariPelanggaran();
+            
+            // Reset form lainnya
+            document.getElementById('kelas').value = '12B';
+            document.querySelectorAll('.status-option').forEach(opt => opt.classList.remove('active'));
+            document.querySelector('.status-option.pending').classList.add('active');
+            document.getElementById('status').value = 'Pending';
+            
+            // Reset tanggal range
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggalMulai').value = today;
+            document.getElementById('tanggalSelesai').value = today;
+            
+            updateWaliKelasOtomatis();
+            updateNamaSiswaDropdown();
+            
+            switchTab('data');
+        }
+
+        // Fungsi untuk melihat detail data
+        function viewDetail(id) {
+            const data = dataPelanggaran.find(item => item.id === id);
+            if (!data) return;
+            
+            selectedDataId = id;
+            
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-calendar"></i> Tanggal:</strong> ${formatDateWithDay(data.tanggal, data.hari)}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-calendar-week"></i> Masa Rekap:</strong> ${data.masaRekap}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-user"></i> Nama Siswa:</strong> ${data.namaSiswa}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-school"></i> Kelas:</strong> ${data.kelas}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-chalkboard-teacher"></i> Wali Kelas:</strong> ${data.waliKelas}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-exclamation-circle"></i> Pelanggaran:</strong><br>
+                    <div style="padding: 10px; background-color: #f8f9fa; border-radius: 5px; margin-top: 5px;">
+                        ${data.pelanggaran}
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-tasks"></i> Tindak Lanjut:</strong><br>
+                    <div style="padding: 10px; background-color: ${data.tindakLanjut ? '#e8f5e9' : '#fff3cd'}; border-radius: 5px; margin-top: 5px;">
+                        ${data.tindakLanjut || 'Belum diisi'}
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-sticky-note"></i> Catatan:</strong><br>
+                    <div style="padding: 10px; background-color: #f8f9fa; border-radius: 5px; margin-top: 5px;">
+                        ${data.catatan || 'Tidak ada catatan'}
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-check-circle"></i> Status:</strong>
+                    <span class="status-badge status-${data.status.toLowerCase()}">${data.status}</span>
+                </div>
+            `;
+            
+            document.getElementById('modalDetail').style.display = 'flex';
+        }
+
+        // Fungsi untuk mengedit data (single item)
+        function editData(id) {
+            const data = dataPelanggaran.find(item => item.id === id);
+            if (!data) return;
+            
+            // Untuk edit, kita tetap gunakan form single item
+            // Isi form dengan data yang akan diedit
+            document.getElementById('masaRekap').value = data.masaRekap;
+            document.getElementById('namaSiswa').value = data.namaSiswa;
+            document.getElementById('kelas').value = data.kelas;
+            document.getElementById('waliKelas').value = data.waliKelas;
+            
+            // Reset dan setup ulang multi hari
+            setupMultiHariPelanggaran();
+            
+            // Tambahkan item dengan data yang akan diedit
+            const container = document.getElementById('hariPelanggaranContainer');
+            container.innerHTML = '';
+            
+            const item = createHariPelanggaranItem(data.tanggal, data.hari, [data.pelanggaran]);
+            container.appendChild(item);
+            
+            document.getElementById('tindakLanjut').value = data.tindakLanjut;
+            document.getElementById('catatan').value = data.catatan || '';
+            
+            // Set status
+            const statusOptions = document.querySelectorAll('.status-option');
+            statusOptions.forEach(opt => opt.classList.remove('active'));
+            document.querySelector(`.status-option[data-value="${data.status}"]`).classList.add('active');
+            document.getElementById('status').value = data.status;
+            
+            // Ubah tombol submit untuk update
+            const form = document.getElementById('formTambahData');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-save"></i> Update Data';
+            submitBtn.onclick = function(e) {
+                e.preventDefault();
+                updateData(id);
+            };
+            
+            // Update dropdown nama siswa
+            updateNamaSiswaDropdown();
+            
+            // Pindah ke tab tambah
+            switchTab('tambah');
+        }
+
+        // Fungsi untuk update data (single item)
+        function updateData(id) {
+            const index = dataPelanggaran.findIndex(item => item.id === id);
+            if (index === -1) return;
+            
+            // Ambil data dari form (hanya item pertama karena edit single)
+            const hariItem = document.querySelector('.hari-pelanggaran-item');
+            const tanggalInput = hariItem.querySelector('.tanggal-input');
+            const hariInput = hariItem.querySelector('.hari-input');
+            const pelanggaranSelect = hariItem.querySelector('.pelanggaran-select');
+            
+            const tanggal = tanggalInput.value;
+            const hari = hariInput.value;
+            const pelanggaranValue = pelanggaranSelect.value;
+            
+            // Validasi duplikat pelanggaran (kecuali data yang sama)
+            const duplicate = validateDuplicatePelanggaran(
+                document.getElementById('namaSiswa').value,
+                tanggal,
+                pelanggaranValue,
+                id
+            );
+            
+            if (duplicate) {
+                alert(`Siswa ${document.getElementById('namaSiswa').value} sudah memiliki pelanggaran "${pelanggaranValue}" pada tanggal yang sama.\n\nData sudah ada:\n- Status: ${duplicate.status}\n- Tindak Lanjut: ${duplicate.tindakLanjut || 'Belum diisi'}\n\nJika ingin memperbarui, gunakan fitur edit.`);
+                return;
+            }
+            
+            // Ambil wali kelas otomatis berdasarkan kelas
+            const kelas = document.getElementById('kelas').value;
+            const waliKelas = getWaliKelasByKelas(kelas);
+            
+            dataPelanggaran[index] = {
+                id: id,
+                tanggal: tanggal,
+                hari: hari,
+                masaRekap: document.getElementById('masaRekap').value,
+                namaSiswa: document.getElementById('namaSiswa').value,
+                kelas: kelas,
+                waliKelas: waliKelas,
+                pelanggaran: pelanggaranValue,
+                tindakLanjut: document.getElementById('tindakLanjut').value,
+                catatan: document.getElementById('catatan').value,
+                status: document.getElementById('status').value
+            };
+            
+            saveToLocalStorage();
+            renderTable();
+            updateStatistik();
+            renderKelasList();
+            showToast('Data berhasil diupdate!');
+            
+            // Reset form dan tombol
+            document.getElementById('formTambahData').reset();
+            const submitBtn = document.querySelector('#formTambahData button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-save"></i> Simpan Semua Data Pelanggaran';
+            submitBtn.onclick = function(e) {
+                e.preventDefault();
+                handleSubmitMultiHari();
+            };
+            
+            // Reset status selection
+            document.querySelectorAll('.status-option').forEach(opt => opt.classList.remove('active'));
+            document.querySelector('.status-option.pending').classList.add('active');
+            document.getElementById('status').value = 'Pending';
+            
+            // Reset multi hari
+            setupMultiHariPelanggaran();
+            
+            // Kembali ke tab data
+            switchTab('data');
+        }
+
+        // Fungsi untuk menghapus data
+        function deleteData(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data ini?')) {
+                dataPelanggaran = dataPelanggaran.filter(item => item.id !== id);
+                saveToLocalStorage();
+                renderTable();
+                updateStatistik();
+                renderKelasList();
+                showToast('Data berhasil dihapus!');
+            }
+        }
+
+        // Fungsi untuk update status cepat
+        function quickUpdateStatus(id, status) {
+            const index = dataPelanggaran.findIndex(item => item.id === id);
+            if (index === -1) return;
+            
+            if (confirm(`Ubah status menjadi "${status}"?`)) {
+                dataPelanggaran[index].status = status;
+                saveToLocalStorage();
+                renderTable();
+                updateStatistik();
+                showToast(`Status berhasil diubah menjadi "${status}"!`);
+            }
+        }
+
+        // Fungsi untuk membuka modal update status
+        function updateStatusModal(id) {
+            const data = dataPelanggaran.find(item => item.id === id);
+            if (!data) return;
+            
+            selectedDataForStatusUpdate = id;
+            
+            const modalContent = document.getElementById('modalUpdateStatusContent');
+            modalContent.innerHTML = `
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-user"></i> Nama Siswa:</strong> ${data.namaSiswa}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-school"></i> Kelas:</strong> ${data.kelas}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-exclamation-circle"></i> Pelanggaran:</strong> ${data.pelanggaran}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-tasks"></i> Tindak Lanjut Saat Ini:</strong><br>
+                    <div style="padding: 10px; background-color: #f8f9fa; border-radius: 5px; margin-top: 5px;">
+                        ${data.tindakLanjut || 'Belum diisi'}
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-sticky-note"></i> Catatan Saat Ini:</strong><br>
+                    <div style="padding: 10px; background-color: #f8f9fa; border-radius: 5px; margin-top: 5px;">
+                        ${data.catatan || 'Tidak ada catatan'}
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong><i class="fas fa-check-circle"></i> Status Saat Ini:</strong>
+                    <span class="status-badge status-${data.status.toLowerCase()}">${data.status}</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newStatus">Status Baru</label>
+                    <div class="status-select">
+                        <div class="status-option pending ${data.status === 'Pending' ? 'active' : ''}" data-value="Pending">Pending</div>
+                        <div class="status-option selesai ${data.status === 'Selesai' ? 'active' : ''}" data-value="Selesai">Selesai</div>
+                    </div>
+                    <input type="hidden" id="newStatus" value="${data.status}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="updateTindakLanjut">Update Tindak Lanjut (Opsional)</label>
+                    <textarea id="updateTindakLanjut" placeholder="Tambahkan atau perbarui tindak lanjut">${data.tindakLanjut || ''}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="updateCatatan">Update Catatan (Opsional)</label>
+                    <textarea id="updateCatatan" placeholder="Tambahkan atau perbarui catatan">${data.catatan || ''}</textarea>
+                </div>
+            `;
+            
+            // Setup status selection di modal
+            const statusOptions = modalContent.querySelectorAll('.status-option');
+            const statusInput = modalContent.querySelector('#newStatus');
+            
+            statusOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Hapus active dari semua options
+                    statusOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Tambah active ke yang diklik
+                    this.classList.add('active');
+                    
+                    // Update value hidden input
+                    statusInput.value = this.getAttribute('data-value');
+                });
+            });
+            
+            document.getElementById('modalUpdateStatus').style.display = 'flex';
+        }
+
+        // Fungsi untuk menyimpan update status
+        function simpanUpdateStatus() {
+            if (!selectedDataForStatusUpdate) return;
+            
+            const index = dataPelanggaran.findIndex(item => item.id === selectedDataForStatusUpdate);
+            if (index === -1) return;
+            
+            const newStatus = document.getElementById('newStatus').value;
+            const updateTindakLanjut = document.getElementById('updateTindakLanjut').value;
+            const updateCatatan = document.getElementById('updateCatatan').value;
+            
+            // Update data
+            dataPelanggaran[index].status = newStatus;
+            
+            // Update tindak lanjut jika diisi
+            if (updateTindakLanjut.trim()) {
+                dataPelanggaran[index].tindakLanjut = updateTindakLanjut;
+            }
+            
+            // Update catatan jika diisi
+            if (updateCatatan.trim()) {
+                dataPelanggaran[index].catatan = updateCatatan;
+            }
+            
+            saveToLocalStorage();
+            renderTable();
+            updateStatistik();
+            
+            document.getElementById('modalUpdateStatus').style.display = 'none';
+            showToast(`Status berhasil diubah menjadi "${newStatus}"!`);
+            selectedDataForStatusUpdate = null;
+        }
+
+        // FUNGSI HANDLE SUBMIT FORM (MULTI HARI PELANGGARAN)
+
+        // Fungsi untuk handle submit form dengan multi hari pelanggaran
+        function handleSubmitMultiHari() {
+            // Validasi kelas
+            const kelas = document.getElementById('kelas').value;
+            if (!daftarKelas.includes(kelas)) {
+                alert('Kelas yang dipilih tidak valid. Harap pilih kelas dari daftar yang tersedia.');
+                return;
+            }
+            
+            // Validasi nama siswa
+            const namaSiswa = document.getElementById('namaSiswa').value;
+            if (!namaSiswa) {
+                alert('Harap pilih nama siswa');
+                return;
+            }
+            
+            // Validasi masa rekap
+            const masaRekap = document.getElementById('masaRekap').value;
+            if (!masaRekap) {
+                alert('Harap isi masa rekap');
+                return;
+            }
+            
+            // Kumpulkan semua data dari multi hari
+            const hariItems = document.querySelectorAll('.hari-pelanggaran-item');
+            const allData = [];
+            
+            // Validasi setiap hari
+            for (const hariItem of hariItems) {
+                const tanggalInput = hariItem.querySelector('.tanggal-input');
+                const hariInput = hariItem.querySelector('.hari-input');
+                const pelanggaranSelects = hariItem.querySelectorAll('.pelanggaran-select');
+                
+                const tanggal = tanggalInput.value;
+                const hari = hariInput.value;
+                
+                if (!tanggal) {
+                    alert('Harap isi tanggal untuk semua hari');
+                    return;
+                }
+                
+                // Validasi setiap pelanggaran di hari ini
+                for (const select of pelanggaranSelects) {
+                    const pelanggaranValue = select.value;
+                    
+                    if (!pelanggaranValue) {
+                        alert('Harap pilih jenis pelanggaran untuk semua item');
+                        return;
+                    }
+                    
+                    if (pelanggaranValue === 'lainnya') {
+                        alert('Untuk pelanggaran "Lainnya", harap tambahkan jenis pelanggaran baru di tab Pengaturan terlebih dahulu.');
+                        return;
+                    }
+                    
+                    // Validasi duplikat dengan data yang sudah ada
+                    const duplicate = validateDuplicatePelanggaran(namaSiswa, tanggal, pelanggaranValue);
+                    if (duplicate) {
+                        alert(`Siswa ${namaSiswa} sudah memiliki pelanggaran "${pelanggaranValue}" pada tanggal ${formatDate(tanggal)}.\n\nData sudah ada:\n- Status: ${duplicate.status}\n- Tindak Lanjut: ${duplicate.tindakLanjut || 'Belum diisi'}\n\nJika ingin memperbarui, gunakan fitur edit.`);
+                        return;
+                    }
+                    
+                    // Tambahkan ke array data
+                    allData.push({
+                        tanggal: tanggal,
+                        hari: hari,
+                        masaRekap: masaRekap,
+                        namaSiswa: namaSiswa,
+                        kelas: kelas,
+                        waliKelas: getWaliKelasByKelas(kelas),
+                        pelanggaran: pelanggaranValue,
+                        tindakLanjut: document.getElementById('tindakLanjut').value,
+                        catatan: document.getElementById('catatan').value,
+                        status: document.getElementById('status').value
+                    });
+                }
+            }
+            
+            if (allData.length === 0) {
+                alert('Tidak ada data pelanggaran yang akan disimpan');
+                return;
+            }
+            
+            // Tambahkan semua data
+            tambahDataMultiHari(allData);
+        }
+
+        // FUNGSI TAB DAN SUBTAB
+
+        // Fungsi untuk beralih tab
+        function switchTab(tabName) {
+            // Nonaktifkan semua tab
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Aktifkan tab yang dipilih
+            const tabElement = document.querySelector(`.tab[data-tab="${tabName}"]`);
+            if (tabElement) {
+                tabElement.classList.add('active');
+            }
+            
+            const contentElement = document.getElementById(`tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`);
+            if (contentElement) {
+                contentElement.classList.add('active');
+            }
+            
+            // Jika pindah ke tab statistik, update statistik
+            if (tabName === 'statistik') {
+                updateStatistik();
+            }
+            
+            // Jika pindah ke tab pengaturan, aktifkan subtab pertama
+            if (tabName === 'pengaturan') {
+                switchSubTab('kelas');
+            }
+            
+            // Jika pindah ke tab laporan, generate laporan
+            if (tabName === 'laporan') {
+                generateReport();
+            }
+        }
+
+        // Fungsi untuk beralih subtab
+        function switchSubTab(subTabName) {
+            // Nonaktifkan semua subtab
+            document.querySelectorAll('.tab-submenu-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.subtab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Aktifkan subtab yang dipilih
+            document.querySelector(`.tab-submenu-btn[data-subtab="${subTabName}"]`).classList.add('active');
+            document.getElementById(`subtab${subTabName.charAt(0).toUpperCase() + subTabName.slice(1)}`).classList.add('active');
+        }
+
+        // FUNGSI PENGATURAN
+
+        // Fungsi untuk menambah kelas baru
+        function tambahKelas() {
+            const input = document.getElementById('tambahKelas');
+            const kelasInput = input.value.trim().toUpperCase();
+            
+            if (!kelasInput) {
+                alert('Harap masukkan nama kelas');
+                return;
+            }
+            
+            // Validasi format kelas: angka diikuti huruf
+            const kelasRegex = /^(\d+)([A-Za-z]+)$/;
+            if (!kelasRegex.test(kelasInput)) {
+                alert('Format kelas tidak valid. Gunakan format: Angka+Huruf (contoh: 7A, 10B, 12C)');
+                return;
+            }
+            
+            if (daftarKelas.includes(kelasInput)) {
+                alert(`Kelas "${kelasInput}" sudah ada dalam daftar!`);
+                return;
+            }
+            
+            daftarKelas.push(kelasInput);
+            
+            // Beri wali kelas default (kosong) untuk kelas baru
+            mappingKelasWaliKelas[kelasInput] = "";
+            
+            // Buat array kosong untuk data siswa di kelas baru
+            if (!dataSiswa[kelasInput]) {
+                dataSiswa[kelasInput] = [];
+            }
+            
+            saveToLocalStorage();
+            renderDaftarKelas();
+            input.value = '';
+            showToast(`Kelas "${kelasInput}" berhasil ditambahkan!`);
+        }
+
+        // Fungsi untuk menghapus kelas
+        function hapusKelas(kelas) {
+            // Cek apakah kelas memiliki data
+            const jumlahData = dataPelanggaran.filter(item => item.kelas === kelas).length;
+            
+            if (jumlahData > 0) {
+                // Tampilkan modal konfirmasi
+                kelasYangAkanDihapus = kelas;
+                
+                const modalContent = document.getElementById('modalHapusKelasContent');
+                modalContent.innerHTML = `
+                    <div style="color: #d32f2f; margin-bottom: 15px;">
+                        <i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i>
+                        <strong>PERINGATAN!</strong>
+                    </div>
+                    <p>Kelas <strong>"${kelas}"</strong> memiliki <strong>${jumlahData} data pelanggaran</strong>.</p>
+                    <p>Jika Anda menghapus kelas ini, semua data pelanggaran di kelas ini akan ikut terhapus.</p>
+                    <p style="font-weight: bold; margin-top: 15px;">Apakah Anda yakin ingin melanjutkan?</p>
+                `;
+                
+                document.getElementById('modalHapusKelas').style.display = 'flex';
+            } else {
+                // Tidak ada data, langsung hapus
+                if (confirm(`Apakah Anda yakin ingin menghapus kelas "${kelas}"?`)) {
+                    daftarKelas = daftarKelas.filter(k => k !== kelas);
+                    delete mappingKelasWaliKelas[kelas];
+                    delete dataSiswa[kelas];
+                    saveToLocalStorage();
+                    renderDaftarKelas();
+                    showToast(`Kelas "${kelas}" berhasil dihapus!`);
+                }
+            }
+        }
+
+        // Fungsi untuk konfirmasi hapus kelas dengan data
+        function konfirmasiHapusKelas() {
+            if (!kelasYangAkanDihapus) return;
+            
+            // Hapus kelas dari daftar
+            daftarKelas = daftarKelas.filter(k => k !== kelasYangAkanDihapus);
+            
+            // Hapus dari mapping
+            delete mappingKelasWaliKelas[kelasYangAkanDihapus];
+            
+            // Hapus data siswa
+            delete dataSiswa[kelasYangAkanDihapus];
+            
+            // Hapus semua data pelanggaran di kelas tersebut
+            dataPelanggaran = dataPelanggaran.filter(item => item.kelas !== kelasYangAkanDihapus);
+            
+            saveToLocalStorage();
+            renderDaftarKelas();
+            renderTable();
+            updateStatistik();
+            
+            document.getElementById('modalHapusKelas').style.display = 'none';
+            showToast(`Kelas "${kelasYangAkanDihapus}" dan semua datanya berhasil dihapus!`);
+            kelasYangAkanDihapus = null;
+        }
+
+        // Fungsi untuk menambah wali kelas baru
+        function tambahWaliKelas() {
+            const input = document.getElementById('tambahWaliKelas');
+            const nama = input.value.trim();
+            
+            if (!nama) {
+                alert('Harap masukkan nama wali kelas');
+                return;
+            }
+            
+            if (daftarWaliKelas.includes(nama)) {
+                alert('Wali kelas sudah ada dalam daftar!');
+                return;
+            }
+            
+            daftarWaliKelas.push(nama);
+            saveToLocalStorage();
+            renderDaftarWaliKelas();
+            input.value = '';
+            showToast('Wali kelas berhasil ditambahkan!');
+        }
+
+        // Fungsi untuk menghapus wali kelas
+        function hapusWaliKelas(waliKelas) {
+            // Cek apakah wali kelas ini digunakan dalam mapping
+            const kelasYangMenggunakan = [];
+            for (const kelas in mappingKelasWaliKelas) {
+                if (mappingKelasWaliKelas[kelas] === waliKelas) {
+                    kelasYangMenggunakan.push(kelas);
+                }
+            }
+            
+            // Cek apakah wali kelas ini digunakan dalam data
+            const jumlahData = dataPelanggaran.filter(item => item.waliKelas === waliKelas).length;
+            
+            let warningMessage = '';
+            if (kelasYangMenggunakan.length > 0) {
+                warningMessage += `Wali kelas "${waliKelas}" saat ini ditugaskan ke ${kelasYangMenggunakan.length} kelas: ${kelasYangMenggunakan.join(', ')}.\n\n`;
+            }
+            
+            if (jumlahData > 0) {
+                warningMessage += `Wali kelas "${waliKelas}" digunakan dalam ${jumlahData} data pelanggaran.\n\n`;
+            }
+            
+            if (warningMessage) {
+                warningMessage += `Jika dihapus, semua kelas dan data akan kehilangan informasi wali kelas ini.`;
+                
+                if (!confirm(warningMessage + "\n\nApakah Anda yakin ingin menghapus wali kelas ini?")) {
+                    return;
+                }
+                
+                // Hapus dari mapping
+                for (const kelas in mappingKelasWaliKelas) {
+                    if (mappingKelasWaliKelas[kelas] === waliKelas) {
+                        mappingKelasWaliKelas[kelas] = "";
+                    }
+                }
+            } else {
+                if (!confirm(`Apakah Anda yakin ingin menghapus wali kelas "${waliKelas}"?`)) {
+                    return;
+                }
+            }
+            
+            // Hapus dari daftar
+            daftarWaliKelas = daftarWaliKelas.filter(w => w !== waliKelas);
+            
+            saveToLocalStorage();
+            renderDaftarWaliKelas();
+            renderDaftarKelas(); // Update daftar kelas untuk menampilkan perubahan mapping
+            showToast('Wali kelas berhasil dihapus!');
+        }
+
+        // Fungsi untuk menyimpan mapping kelas-wali kelas
+        function simpanMapping() {
+            // Ambil semua select element
+            const selects = document.querySelectorAll('.wali-kelas-select');
+            
+            // Update mapping berdasarkan pilihan
+            selects.forEach(select => {
+                const kelas = select.getAttribute('data-kelas');
+                const waliKelas = select.value;
+                mappingKelasWaliKelas[kelas] = waliKelas;
+            });
+            
+            saveToLocalStorage();
+            showToast('Mapping kelas-wali kelas berhasil disimpan!');
+            
+            // Update daftar kelas untuk menampilkan perubahan
+            renderDaftarKelas();
+        }
+
+        // Fungsi untuk reset mapping ke default
+        function resetMapping() {
+            if (confirm('Apakah Anda yakin ingin mereset semua mapping kelas-wali kelas ke default?')) {
+                // Reset ke mapping default sesuai permintaan
+                mappingKelasWaliKelas = {
+                    "7A": "ust. Yudi Sunarya, S. Pd",
+                    "7B": "usth. Siti Maria ulfa, S. Pd",
+                    "7C": "usth. Lina Nurlina, S. Pd",
+                    "8A": "ust. Muksin Al Ansory, S. Pd",
+                    "8B": "usth. Citra Yulianita, S. Pd",
+                    "8C": "ust. Dedi Sutendi, S. Pd",
+                    "8D": "usth. Laila Syifa Aulia, S. Pd",
+                    "9A": "ust. Supardi, S. Pd. I",
+                    "9B": "usth. Siti Khoeriyah, S. T. P",
+                    "9C": "ust. Eki Nasrullah, S. Pd",
+                    "9D": "usth. Anawinda, S. Pd",
+                    "10A": "usth. Susilawati, S. Pd",
+                    "10B": "ust. Imam Royani, Lc",
+                    "11A": "ust. Saepul Malik, S. Pd. I",
+                    "11B": "usth. Yanti Nurhayati, A. Ma. Pd",
+                    "12A": "ust. Asep Awaludin, S. Pd. I",
+                    "12B": "ust. Syukron Nulhadi, S. Pd. I"
+                };
+                
+                // Hapus mapping untuk kelas yang tidak ada di default
+                for (const kelas in mappingKelasWaliKelas) {
+                    if (!daftarKelas.includes(kelas)) {
+                        delete mappingKelasWaliKelas[kelas];
+                    }
+                }
+                
+                saveToLocalStorage();
+                renderDaftarWaliKelas();
+                renderDaftarKelas();
+                showToast('Mapping berhasil direset ke default!');
+            }
+        }
+
+        // Fungsi untuk menambah jenis pelanggaran baru
+        function tambahJenisPelanggaran() {
+            const input = document.getElementById('tambahJenisPelanggaran');
+            const jenis = input.value.trim();
+            
+            if (!jenis) {
+                alert('Harap masukkan jenis pelanggaran');
+                return;
+            }
+            
+            // Cek apakah sudah ada di daftar default
+            const daftarDefault = ["Tidak Shalat Dhuha", "Tidak Shalat Zhuhur", "Tidak Shalat Dhuha+Zhuhur"];
+            if (daftarDefault.includes(jenis) || daftarJenisPelanggaranTambahan.includes(jenis)) {
+                alert('Jenis pelanggaran ini sudah ada dalam daftar!');
+                return;
+            }
+            
+            daftarJenisPelanggaranTambahan.push(jenis);
+            saveToLocalStorage();
+            renderJenisPelanggaranList();
+            
+            input.value = '';
+            showToast(`Jenis pelanggaran "${jenis}" berhasil ditambahkan!`);
+        }
+
+        // Fungsi untuk menghapus jenis pelanggaran
+        function hapusJenisPelanggaran(index) {
+            const jenis = daftarJenisPelanggaranTambahan[index];
+            
+            // Cek apakah jenis pelanggaran ini digunakan dalam data
+            const jumlahData = dataPelanggaran.filter(item => item.pelanggaran === jenis).length;
+            
+            if (jumlahData > 0) {
+                alert(`Tidak dapat menghapus jenis pelanggaran "${jenis}" karena masih digunakan dalam ${jumlahData} data pelanggaran.`);
+                return;
+            }
+            
+            if (confirm(`Apakah Anda yakin ingin menghapus jenis pelanggaran "${jenis}"?`)) {
+                daftarJenisPelanggaranTambahan.splice(index, 1);
+                saveToLocalStorage();
+                renderJenisPelanggaranList();
+                showToast('Jenis pelanggaran berhasil dihapus!');
+            }
+        }
+
+        // FUNGSI LAPORAN
+
+        // Fungsi untuk generate laporan teks dengan format baru
+        function generateReport() {
+            const reportContainer = document.getElementById('reportContainer');
+            
+            // Tentukan rentang tanggal
+            let dateRange = "17-22 November 2024";
+            if (currentFilterTanggalMulai && currentFilterTanggalSelesai) {
+                const mulai = formatDateForReport(currentFilterTanggalMulai);
+                const selesai = formatDateForReport(currentFilterTanggalSelesai);
+                dateRange = `${mulai} - ${selesai}`;
+            } else if (currentFilterTanggal) {
+                dateRange = formatDateForReport(currentFilterTanggal);
+            } else {
+                // Default: minggu ini
+                const today = new Date();
+                const startOfWeek = new Date(today);
+                startOfWeek.setDate(today.getDate() - today.getDay());
+                const endOfWeek = new Date(startOfWeek);
+                endOfWeek.setDate(endOfWeek.getDate() + 6);
+                
+                dateRange = `${formatDateForReport(startOfWeek.toISOString().split('T')[0])} - ${formatDateForReport(endOfWeek.toISOString().split('T')[0])}`;
+            }
+            
+            let reportText = `⚠️ *LAPORAN POINT SISWA* ⚠️
+_Masa rekap:_ ${dateRange}
+
+`;
+            
+            // Kelompokkan data berdasarkan kelas
+            const kelasGroup = {};
+            let filteredData = dataPelanggaran;
+            
+            // Filter data jika ada filter aktif
+            if (currentFilterKelas) {
+                filteredData = filteredData.filter(item => item.kelas === currentFilterKelas);
+            }
+            
+            if (currentFilterStatus) {
+                filteredData = filteredData.filter(item => item.status === currentFilterStatus);
+            }
+            
+            // Filter berdasarkan tanggal
+            if (searchType === "daily" && currentFilterTanggal) {
+                filteredData = filteredData.filter(item => item.tanggal === currentFilterTanggal);
+            } else if (searchType === "weekly" && currentFilterTanggalMulai && currentFilterTanggalSelesai) {
+                filteredData = filteredData.filter(item => {
+                    return item.tanggal >= currentFilterTanggalMulai && item.tanggal <= currentFilterTanggalSelesai;
+                });
+            }
+            
+            // Jika tidak ada data
+            if (filteredData.length === 0) {
+                reportText += `Tidak ada data pelanggaran untuk periode ini.`;
+                reportContainer.textContent = reportText;
+                return;
+            }
+            
+            // Kelompokkan berdasarkan kelas
+            filteredData.forEach(item => {
+                if (!kelasGroup[item.kelas]) {
+                    kelasGroup[item.kelas] = [];
+                }
+                kelasGroup[item.kelas].push(item);
+            });
+            
+            // Generate laporan per kelas
+            for (const kelas in kelasGroup) {
+                const waliKelas = kelasGroup[kelas][0]?.waliKelas || getWaliKelasByKelas(kelas) || "Belum ditentukan";
+                
+                reportText += `Kelas : ${kelas}
+Wali Kelas: ${waliKelas}
+
+`;
+                
+                // Kelompokkan berdasarkan tanggal
+                const tanggalGroup = {};
+                kelasGroup[kelas].forEach(item => {
+                    if (!tanggalGroup[item.tanggal]) {
+                        tanggalGroup[item.tanggal] = [];
+                    }
+                    tanggalGroup[item.tanggal].push(item);
+                });
+                
+                // Urutkan tanggal dari yang terlama
+                const sortedDates = Object.keys(tanggalGroup).sort();
+                
+                // Generate laporan per tanggal
+                sortedDates.forEach(tanggal => {
+                    const items = tanggalGroup[tanggal];
+                    const firstItem = items[0];
+                    const formattedDate = `${firstItem.hari}, ${formatDateForReport(tanggal)}`;
+                    
+                    reportText += `📌 *Nama siswa:*
+         _${formattedDate}_
+`;
+                    
+                    // Urutkan berdasarkan nama siswa
+                    items.sort((a, b) => a.namaSiswa.localeCompare(b.namaSiswa));
+                    
+                    items.forEach((item, index) => {
+                        reportText += `${index + 1}. ${item.namaSiswa} (${item.pelanggaran})
+`;
+                    });
+                    
+                    reportText += `
+`;
+                });
+                
+                // Tindak Lanjut
+                reportText += `📌 *Tindak Lanjut* _[diisi wali kelas]_
+`;
+                
+                // Hitung total siswa unik untuk menentukan jumlah tindak lanjut
+                const totalSiswa = new Set();
+                kelasGroup[kelas].forEach(item => {
+                    totalSiswa.add(item.namaSiswa);
+                });
+                
+                // Buat daftar tindak lanjut kosong
+                for (let i = 1; i <= totalSiswa.size; i++) {
+                    reportText += `${i}. 
+`;
+                }
+                
+                // Status (jika semua selesai, tulis Selesai, else Pending)
+                const semuaSelesai = kelasGroup[kelas].every(item => item.status === 'Selesai');
+                reportText += `
+📌 *Status:* ${semuaSelesai ? 'Selesai' : 'Pending'}
+
+📌 *Catatan:*_[diisi wali kelas]_
+
+`;
+                
+                reportText += `=======================
+`;
+            }
+            
+            reportText += `
+_*TTD : WK. Kesiswaan*_
+=======================
+\`\`\`Note:Paling lambat diisi wali kelas hari Senin pukul 15.00.\`\`\``;
+            
+            reportContainer.textContent = reportText;
+        }
+
+        // Fungsi untuk menyalin laporan ke clipboard
+        function copyReportToClipboard() {
+            const reportText = document.getElementById('reportContainer').textContent;
+            
+            // Menggunakan Clipboard API
+            navigator.clipboard.writeText(reportText).then(() => {
+                showToast('Laporan berhasil disalin ke clipboard!');
+            }).catch(err => {
+                // Fallback untuk browser lama
+                const textArea = document.createElement('textarea');
+                textArea.value = reportText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('Laporan berhasil disalin ke clipboard!');
+            });
+        }
+
+        // FUNGSI STATISTIK
+
+        // Fungsi untuk update statistik
+        function updateStatistik() {
+            const kelasFilter = document.getElementById('statKelas').value;
+            const bulanFilter = document.getElementById('statBulan').value;
+            
+            let filteredData = dataPelanggaran;
+            
+            // Filter berdasarkan kelas
+            if (kelasFilter) {
+                filteredData = filteredData.filter(item => item.kelas === kelasFilter);
+            }
+            
+            // Filter berdasarkan bulan
+            if (bulanFilter) {
+                filteredData = filteredData.filter(item => {
+                    const date = new Date(item.tanggal);
+                    return (date.getMonth() + 1) == bulanFilter;
+                });
+            }
+            
+            // Hitung statistik per kelas
+            const statTableBody = document.getElementById('statTableBody');
+            statTableBody.innerHTML = '';
+            
+            const kelasStats = {};
+            
+            // Inisialisasi semua kelas
+            daftarKelas.forEach(kelas => {
+                kelasStats[kelas] = {
+                    total: 0,
+                    pending: 0,
+                    selesai: 0,
+                    waliKelas: getWaliKelasByKelas(kelas)
+                };
+            });
+            
+            // Hitung statistik
+            filteredData.forEach(item => {
+                if (!kelasStats[item.kelas]) {
+                    kelasStats[item.kelas] = {
+                        total: 0,
+                        pending: 0,
+                        selesai: 0,
+                        waliKelas: item.waliKelas
+                    };
+                }
+                
+                kelasStats[item.kelas].total++;
+                if (item.status === 'Pending') {
+                    kelasStats[item.kelas].pending++;
+                } else {
+                    kelasStats[item.kelas].selesai++;
+                }
+            });
+            
+            // Render tabel statistik
+            let totalAll = 0, pendingAll = 0, selesaiAll = 0;
+            
+            daftarKelas.forEach(kelas => {
+                if (!kelasStats[kelas]) return;
+                
+                totalAll += kelasStats[kelas].total;
+                pendingAll += kelasStats[kelas].pending;
+                selesaiAll += kelasStats[kelas].selesai;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${kelas}</td>
+                    <td>${kelasStats[kelas].total}</td>
+                    <td>${kelasStats[kelas].pending}</td>
+                    <td>${kelasStats[kelas].selesai}</td>
+                    <td>${kelasStats[kelas].waliKelas}</td>
+                `;
+                statTableBody.appendChild(row);
+            });
+            
+            // Tambah baris total
+            const totalRow = document.createElement('tr');
+            totalRow.style.fontWeight = 'bold';
+            totalRow.style.backgroundColor = '#f8f9fa';
+            totalRow.innerHTML = `
+                <td>TOTAL</td>
+                <td>${totalAll}</td>
+                <td>${pendingAll}</td>
+                <td>${selesaiAll}</td>
+                <td>-</td>
+            `;
+            statTableBody.appendChild(totalRow);
+            
+            // Hitung jenis pelanggaran terbanyak
+            const pelanggaranCount = {};
+            filteredData.forEach(item => {
+                pelanggaranCount[item.pelanggaran] = (pelanggaranCount[item.pelanggaran] || 0) + 1;
+            });
+            
+            let maxPelanggaran = { name: "Tidak ada data", count: 0 };
+            for (const pelanggaran in pelanggaranCount) {
+                if (pelanggaranCount[pelanggaran] > maxPelanggaran.count) {
+                    maxPelanggaran = { name: pelanggaran, count: pelanggaranCount[pelanggaran] };
+                }
+            }
+            
+            document.getElementById('statJenisPelanggaran').textContent = maxPelanggaran.name;
+            document.getElementById('jenisPelanggaranDetail').innerHTML = `
+                <span class="chip">${maxPelanggaran.count} kasus</span>
+            `;
+            
+            // Hitung kelas dengan pelanggaran terbanyak
+            const kelasCount = {};
+            filteredData.forEach(item => {
+                kelasCount[item.kelas] = (kelasCount[item.kelas] || 0) + 1;
+            });
+            
+            let maxKelas = { name: "Tidak ada data", count: 0 };
+            for (const kelas in kelasCount) {
+                if (kelasCount[kelas] > maxKelas.count) {
+                    maxKelas = { name: kelas, count: kelasCount[kelas] };
+                }
+            }
+            
+            document.getElementById('statKelasTerbanyak').textContent = maxKelas.name;
+            document.getElementById('kelasTerbanyakDetail').innerHTML = `
+                <span class="chip">${maxKelas.count} kasus</span>
+            `;
+        }
+
+        // FUNGSI UTILITAS
+
+        // Fungsi untuk show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.style.display = 'flex';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Fungsi untuk simpan data ke localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('dataPelanggaran', JSON.stringify(dataPelanggaran));
+            localStorage.setItem('daftarKelas', JSON.stringify(daftarKelas));
+            localStorage.setItem('daftarWaliKelas', JSON.stringify(daftarWaliKelas));
+            localStorage.setItem('mappingKelasWaliKelas', JSON.stringify(mappingKelasWaliKelas));
+            localStorage.setItem('daftarJenisPelanggaranTambahan', JSON.stringify(daftarJenisPelanggaranTambahan));
+            localStorage.setItem('dataSiswa', JSON.stringify(dataSiswa));
+            localStorage.setItem('currentId', currentId.toString());
+        }
+
+        // Fungsi untuk load data dari localStorage
+        function loadFromLocalStorage() {
+            const savedData = localStorage.getItem('dataPelanggaran');
+            const savedKelas = localStorage.getItem('daftarKelas');
+            const savedWaliKelas = localStorage.getItem('daftarWaliKelas');
+            const savedMapping = localStorage.getItem('mappingKelasWaliKelas');
+            const savedJenisPelanggaran = localStorage.getItem('daftarJenisPelanggaranTambahan');
+            const savedSiswa = localStorage.getItem('dataSiswa');
+            const savedId = localStorage.getItem('currentId');
+            
+            if (savedData) {
+                dataPelanggaran = JSON.parse(savedData);
+                
+                // Pastikan data lama memiliki properti hari
+                dataPelanggaran.forEach(item => {
+                    if (!item.hari) {
+                        item.hari = getHariFromDate(item.tanggal);
+                    }
+                });
+            }
+            
+            if (savedKelas) {
+                daftarKelas = JSON.parse(savedKelas);
+            }
+            
+            if (savedWaliKelas) {
+                daftarWaliKelas = JSON.parse(savedWaliKelas);
+            }
+            
+            if (savedMapping) {
+                mappingKelasWaliKelas = JSON.parse(savedMapping);
+            }
+            
+            if (savedJenisPelanggaran) {
+                daftarJenisPelanggaranTambahan = JSON.parse(savedJenisPelanggaran);
+            }
+            
+            if (savedSiswa) {
+                dataSiswa = JSON.parse(savedSiswa);
+            }
+            
+            if (savedId) {
+                currentId = parseInt(savedId);
+            }
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load data dari localStorage
+            loadFromLocalStorage();
+            
+            // Setup auto-save
+            setupAutoSave();
+            
+            // Render daftar kelas dan wali kelas
+            renderDaftarKelas();
+            renderDaftarWaliKelas();
+            renderJenisPelanggaranList();
+            setupMultiHariPelanggaran();
+            
+            // Setup status selection
+            updateStatusSelection();
+            
+            // Render tabel awal
+            renderTable();
+            
+            // Generate laporan awal
+            generateReport();
+            
+            // Update statistik
+            updateStatistik();
+            
+            // Event listener untuk tab
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchTab(tabName);
+                });
+            });
+            
+            // Event listener untuk subtab
+            document.querySelectorAll('.tab-submenu-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const subTabName = this.getAttribute('data-subtab');
+                    switchSubTab(subTabName);
+                });
+            });
+            
+            // Event listener untuk form submit
+            document.getElementById('formTambahData').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleSubmitMultiHari();
+            });
+            
+            // Event listener untuk pilihan kelas (untuk update wali kelas otomatis dan nama siswa)
+            document.getElementById('kelas').addEventListener('change', function() {
+                updateWaliKelasOtomatis();
+                updateNamaSiswaDropdown();
+            });
+            
+            // Event listener untuk tipe pencarian
+            document.querySelectorAll('input[name="searchType"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    searchType = this.value;
+                    const dailySearch = document.getElementById('dailySearch');
+                    const weeklySearch = document.getElementById('weeklySearch');
+                    
+                    if (this.value === 'daily') {
+                        dailySearch.style.display = 'block';
+                        weeklySearch.style.display = 'none';
+                    } else {
+                        dailySearch.style.display = 'none';
+                        weeklySearch.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Event listener untuk filter
+            document.getElementById('btnFilter').addEventListener('click', function() {
+                currentFilterKelas = document.getElementById('filterKelas').value;
+                currentFilterStatus = document.getElementById('filterStatus').value;
+                
+                if (searchType === "daily") {
+                    currentFilterTanggal = document.getElementById('filterTanggal').value;
+                    currentFilterTanggalMulai = "";
+                    currentFilterTanggalSelesai = "";
+                } else {
+                    currentFilterTanggal = "";
+                    currentFilterTanggalMulai = document.getElementById('filterTanggalMulai').value;
+                    currentFilterTanggalSelesai = document.getElementById('filterTanggalSelesai').value;
+                }
+                
+                renderTable();
+                generateReport();
+            });
+            
+            // Event listener untuk reset filter
+            document.getElementById('btnResetFilter').addEventListener('click', function() {
+                document.getElementById('filterKelas').value = '';
+                document.getElementById('filterTanggal').value = '';
+                document.getElementById('filterTanggalMulai').value = '';
+                document.getElementById('filterTanggalSelesai').value = '';
+                document.getElementById('filterStatus').value = '';
+                
+                currentFilterKelas = '';
+                currentFilterTanggal = '';
+                currentFilterTanggalMulai = '';
+                currentFilterTanggalSelesai = '';
+                currentFilterStatus = '';
+                
+                renderTable();
+                generateReport();
+            });
+            
+            // Event listener untuk tambah data
+            document.getElementById('btnTambahData').addEventListener('click', function() {
+                switchTab('tambah');
+            });
+            
+            // Event listener untuk kelola wali kelas
+            document.getElementById('btnKelolaWaliKelas').addEventListener('click', function() {
+                switchTab('pengaturan');
+                switchSubTab('walikelas');
+            });
+            
+            // Event listener untuk kelola kelas
+            document.getElementById('btnKelolaKelas').addEventListener('click', function() {
+                switchTab('pengaturan');
+                switchSubTab('kelas');
+            });
+            
+            // Event listener untuk tambah kelas
+            document.getElementById('btnTambahKelas').addEventListener('click', function() {
+                tambahKelas();
+            });
+            
+            // Event listener untuk input tambah kelas (enter key)
+            document.getElementById('tambahKelas').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    tambahKelas();
+                }
+            });
+            
+            // Event listener untuk tambah wali kelas
+            document.getElementById('btnTambahWaliKelas').addEventListener('click', function() {
+                tambahWaliKelas();
+            });
+            
+            // Event listener untuk input tambah wali kelas (enter key)
+            document.getElementById('tambahWaliKelas').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    tambahWaliKelas();
+                }
+            });
+            
+            // Event listener untuk simpan mapping
+            document.getElementById('btnSimpanMapping').addEventListener('click', function() {
+                simpanMapping();
+            });
+            
+            // Event listener untuk reset mapping
+            document.getElementById('btnResetMapping').addEventListener('click', function() {
+                resetMapping();
+            });
+            
+            // Event listener untuk simpan update status
+            document.getElementById('btnSimpanStatus').addEventListener('click', function() {
+                simpanUpdateStatus();
+            });
+            
+            // Event listener untuk batal update status
+            document.getElementById('btnBatalUpdateStatus').addEventListener('click', function() {
+                document.getElementById('modalUpdateStatus').style.display = 'none';
+                selectedDataForStatusUpdate = null;
+            });
+            
+            // Event listener untuk tambah jenis pelanggaran
+            document.getElementById('btnTambahJenisPelanggaran').addEventListener('click', function() {
+                tambahJenisPelanggaran();
+            });
+            
+            // Event listener untuk input tambah jenis pelanggaran (enter key)
+            document.getElementById('tambahJenisPelanggaran').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    tambahJenisPelanggaran();
+                }
+            });
+            
+            // Event listener untuk hapus kelas yang berisi data
+            document.getElementById('btnHapusKelasBerisiData').addEventListener('click', function() {
+                // Cari kelas yang memiliki data
+                const kelasDenganData = daftarKelas.filter(kelas => 
+                    dataPelanggaran.some(item => item.kelas === kelas)
+                );
+                
+                if (kelasDenganData.length === 0) {
+                    alert('Tidak ada kelas yang memiliki data pelanggaran.');
+                    return;
+                }
+                
+                // Tampilkan daftar kelas yang bisa dihapus
+                let message = 'Kelas berikut memiliki data pelanggaran:\n\n';
+                kelasDenganData.forEach(kelas => {
+                    const jumlahData = dataPelanggaran.filter(item => item.kelas === kelas).length;
+                    message += `- ${kelas} (${jumlahData} data)\n`;
+                });
+                
+                message += '\nKlik pada tombol hapus di samping nama kelas untuk menghapusnya.';
+                alert(message);
+            });
+            
+            // Event listener untuk konfirmasi hapus kelas
+            document.getElementById('btnKonfirmasiHapusKelas').addEventListener('click', konfirmasiHapusKelas);
+            
+            // Event listener untuk batal hapus kelas
+            document.getElementById('btnBatalHapusKelas').addEventListener('click', function() {
+                document.getElementById('modalHapusKelas').style.display = 'none';
+                kelasYangAkanDihapus = null;
+            });
+            
+            // Event listener untuk generate laporan
+            document.getElementById('btnGenerateReport').addEventListener('click', function() {
+                generateReport();
+                showToast('Laporan berhasil digenerate!');
+            });
+            
+            // Event listener untuk salin laporan
+            document.getElementById('btnCopyReport').addEventListener('click', function() {
+                copyReportToClipboard();
+            });
+            
+            document.getElementById('btnCopyReport2').addEventListener('click', function() {
+                copyReportToClipboard();
+            });
+            
+            // Event listener untuk print laporan
+            document.getElementById('btnPrintLaporan').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Event listener untuk modal detail
+            document.getElementById('btnEditData').addEventListener('click', function() {
+                if (selectedDataId) {
+                    document.getElementById('modalDetail').style.display = 'none';
+                    editData(selectedDataId);
+                }
+            });
+            
+            document.getElementById('btnTutupModalDetail').addEventListener('click', function() {
+                document.getElementById('modalDetail').style.display = 'none';
+            });
+            
+            // Event listener untuk filter statistik
+            document.getElementById('statKelas').addEventListener('change', updateStatistik);
+            document.getElementById('statBulan').addEventListener('change', updateStatistik);
+            
+            // Event listener untuk semua tombol close modal
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+            
+            // Tutup modal jika klik di luar
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Set tanggal default
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('filterTanggal').value = today;
+            document.getElementById('tanggalMulai').value = today;
+            document.getElementById('tanggalSelesai').value = today;
+            
+            // Set masa rekap default (minggu ini)
+            const startOfWeek = new Date();
+            startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(endOfWeek.getDate() + 6);
+            
+            const startDate = startOfWeek.getDate();
+            const startMonth = startOfWeek.toLocaleDateString('id-ID', { month: 'long' });
+            const endDate = endOfWeek.getDate();
+            const endMonth = endOfWeek.toLocaleDateString('id-ID', { month: 'long' });
+            
+            if (startMonth === endMonth) {
+                document.getElementById('masaRekap').value = `${startDate}-${endDate} ${startMonth}`;
+            } else {
+                document.getElementById('masaRekap').value = `${startDate} ${startMonth} - ${endDate} ${endMonth}`;
+            }
+            
+            // Update wali kelas otomatis dan nama siswa
+            updateWaliKelasOtomatis();
+            updateNamaSiswaDropdown();
+        });
+    </script>
+</body>
+</html>
